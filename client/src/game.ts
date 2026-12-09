@@ -32,7 +32,6 @@ export function linkWsToGame(frame: HTMLIFrameElement, webSocket: WebSocket){
     BOAT_Y_POSITION = 5
     BOAT_SCALE = new BABYLON.Vector3(5,5,5)
     BOAT_STARTING_ROTATION = new BABYLON.Vector3(0, 4.712, 0)
-    iframeLoaded = true
     startGame()
   }, {"once":true})
 }
@@ -229,6 +228,14 @@ function setupUI(){
   chatDisplay.style.overflowWrap = "anywhere"
   chatDisplay.style.visibility = "hidden"
   body.appendChild(chatDisplay)
+  window.addEventListener("resize", () => {
+    chatDisplayBottom = (Math.round(chatBox.getBoundingClientRect().height + Number(chatBox.style.marginTop.slice(0,1))) * 100 / doc.documentElement.clientHeight) + "vh"
+    chatDisplayLeft = (Math.round((chatBox.getBoundingClientRect().x)) * 100 / doc.documentElement.clientWidth) + "vw"
+    chatDisplay.style.bottom = chatDisplayBottom
+    chatDisplay.style.left = chatDisplayLeft
+    newChatPopup.style.bottom = chatDisplayBottom
+    newChatPopup.style.left = chatDisplayLeft
+  })
   newChatPopup = document.createElement("div")
   newChatPopup.style.backgroundColor = "antiqueWhite"
   newChatPopup.style.border = "1px solid black"
@@ -495,68 +502,45 @@ function startGame(){
 
   if (ws.readyState == ws.OPEN){
     //console.log("ws open")
-    wsOpen = true
     tryRender()
   }
-  // else{
-  //   ws.addEventListener("open", () => {
-  //     //console.log("ws open")
-  //     wsOpen = true
-  //     tryRender()
-  //   })
-  // }
-
-  // if (doc.readyState == "complete"){
-  //   iframeLoaded = true
-  //   //console.log("iframe loaded")
-  //   tryRender()
-  // }
-  // else{
-  //   doc.addEventListener("load", () => {
-  //     iframeLoaded = true
-  //     //console.log("iframe loaded")
-  //     tryRender()
-  //   })
-  // }
 }
 
 function tryRender(){
-  if (wsOpen && iframeLoaded) {
-    engine = new BABYLON.Engine(canvas, true); //,{ preserveDrawingBuffer: true, stencil: true });
-    let createScene = createWaterScene;// || mod.default;
-    // if (!createScene && mod.Playground?.CreateScene) createScene = (e,c)=>mod.Playground.CreateScene(e,c);
-    if (!createScene) throw new Error('No createScene() export found.');
+  engine = new BABYLON.Engine(canvas, true); //,{ preserveDrawingBuffer: true, stencil: true });
+  let createScene = createWaterScene;// || mod.default;
+  // if (!createScene && mod.Playground?.CreateScene) createScene = (e,c)=>mod.Playground.CreateScene(e,c);
+  if (!createScene) throw new Error('No createScene() export found.');
 
-    //console.log("made here")
-    scene = createWaterScene(engine, canvas);
-    engine.runRenderLoop(() => scene.render());
-    scene.afterRender = () => {
-      gameLoaded = true;
-      addEventListener('resize', () => { if(engine) { engine.resize() } });
-      scene.debugLayer.show()
-      joinedWithName = false
-      console.log("scene drawn")
-      addKeyListeners()
-      setupUI()
-      scene.afterRender = null
-    }
-
-    scene.onNewMeshAddedObservable.add(() => {
-      let mesh = scene.meshes.find(( mesh ) => { return mesh.name == "__root__";} )
-      if (mesh){
-        if (mesh.getChildren()){
-          for (let child of mesh.getChildren()){
-            child.parent = null
-          }
-        }
-        mesh.dispose()
-      }
-    })
-    // //this stopped it from rendering
-    // if (typeof createWaterScene === 'function') {
-    //   try { engine = await createWaterScene; } catch {}
-    // }
+  //console.log("made here")
+  scene = createWaterScene(engine, canvas);
+  engine.runRenderLoop(() => scene.render());
+  scene.afterRender = () => {
+    gameLoaded = true;
+    addEventListener('resize', () => { if(engine) { engine.resize() } });
+    scene.debugLayer.show()
+    joinedWithName = false
+    console.log("scene drawn")
+    addKeyListeners()
+    setupUI()
+    scene.afterRender = null
   }
+
+  scene.onNewMeshAddedObservable.add(() => {
+    let mesh = scene.meshes.find(( mesh ) => { return mesh.name == "__root__";} )
+    if (mesh){
+      if (mesh.getChildren()){
+        for (let child of mesh.getChildren()){
+          child.parent = null
+        }
+      }
+      mesh.dispose()
+    }
+  })
+  // //this stopped it from rendering
+  // if (typeof createWaterScene === 'function') {
+  //   try { engine = await createWaterScene; } catch {}
+  // }
 }
 
 var shipView = false
@@ -958,11 +942,3 @@ async function queueClientAction(){
     newRotation = 0
   }
 }
-window.addEventListener("resize", () => {
-  chatDisplayBottom = (Math.round(chatBox.getBoundingClientRect().height + Number(chatBox.style.marginTop.slice(0,1))) * 100 / doc.documentElement.clientHeight) + "vh"
-  chatDisplayLeft = (Math.round((chatBox.getBoundingClientRect().x)) * 100 / doc.documentElement.clientWidth) + "vw"
-  chatDisplay.style.bottom = chatDisplayBottom
-  chatDisplay.style.left = chatDisplayLeft
-  newChatPopup.style.bottom = chatDisplayBottom
-  newChatPopup.style.left = chatDisplayLeft
-})
