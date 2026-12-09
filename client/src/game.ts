@@ -207,22 +207,11 @@ function setupUI(){
   chatBox = <HTMLInputElement>doc.getElementById("chat-box")
   chatDisplay = doc.createElement("div")
   chatDisplay.id = "chat-display"
-  // chatDisplay.innerHTML = `<p style="margin:1px">
-  // <span id="name" style="font-weight: bold">${name}:</span><span style="font-style:italic; color: gray; position: absolute; right: 3px;">${new Date().getHours()}:${new Date().getMinutes()}</span>
-  // <br>hello my name is ${name}.
-  // </p>`
   chatDisplay.style.backgroundColor = "antiqueWhite"
   chatDisplay.style.border = "1px solid black"
-  chatDisplay.style.width = chatBox.style.width
   chatDisplay.style.position = "absolute"
-  //const chatHeight = chatBox.getBoundingClientRect().height + Number(chatBox.style.marginTop.slice(0,1))//in px
-  //const chatLeft = (chatBox.getBoundingClientRect().x)
   console.log("height", chatBox.getBoundingClientRect().height, "x: ", chatBox.getBoundingClientRect().x)
   console.log(chatBox)
-  chatDisplayBottom = (Math.round(chatBox.getBoundingClientRect().height + Number(chatBox.style.marginTop.slice(0,1))) * 100 / doc.documentElement.clientHeight) + "vh"
-  chatDisplayLeft = (Math.round(chatBox.getBoundingClientRect().x) * 100 / doc.documentElement.clientWidth) + "vw"
-  chatDisplay.style.bottom = chatDisplayBottom//(Math.round(chatHeight) * 100 / iframe.document.documentElement.clientHeight) + "vh"//converting to viewport units
-  chatDisplay.style.left = chatDisplayLeft//(Math.round(chatLeft) * 100 / iframe.document.documentElement.clientWidth) + "vw"
   chatDisplay.style.display = "flex"
   chatDisplay.style.flexDirection = "column"
   chatDisplay.style.maxHeight = "30vh"
@@ -230,25 +219,16 @@ function setupUI(){
   chatDisplay.style.overflowWrap = "anywhere"
   chatDisplay.style.visibility = "hidden"
   body.appendChild(chatDisplay)
-  window.addEventListener("resize", () => {
-    chatDisplayBottom = (Math.round(chatBox.getBoundingClientRect().height + Number(chatBox.style.marginTop.slice(0,1))) * 100 / doc.documentElement.clientHeight) + "vh"
-    chatDisplayLeft = (Math.round((chatBox.getBoundingClientRect().x)) * 100 / doc.documentElement.clientWidth) + "vw"
-    chatDisplay.style.bottom = chatDisplayBottom
-    chatDisplay.style.left = chatDisplayLeft
-    newChatPopup.style.bottom = chatDisplayBottom
-    newChatPopup.style.left = chatDisplayLeft
-  })
   newChatPopup = document.createElement("div")
   newChatPopup.style.backgroundColor = "antiqueWhite"
   newChatPopup.style.border = "1px solid black"
   newChatPopup.style.overflowY = "auto"
   newChatPopup.style.maxHeight = "stretch"
   newChatPopup.id = "new-chat-popup"
-  newChatPopup.style.bottom = chatDisplayBottom
-  newChatPopup.style.left = chatDisplayLeft
   newChatPopup.style.position = "absolute"
   newChatPopup.style.visibility = "hidden"
-  newChatPopup.style.width = chatBox.style.width
+  resizeChatDisplay()
+  window.addEventListener("resize", () => { resizeChatDisplay() })
   body.appendChild(newChatPopup)
 
   chatBox.addEventListener("mouseenter", () => {
@@ -284,6 +264,17 @@ function setupUI(){
       chatBox.value = "";
     }
   }, {"capture": true})
+}
+
+function resizeChatDisplay() {
+  chatDisplayBottom = (Math.round(chatBox.getBoundingClientRect().height + Number(chatBox.style.marginTop.slice(0,1))) * 100 / doc.documentElement.clientHeight) + "vh"
+  chatDisplayLeft = (Math.round((chatBox.getBoundingClientRect().x)) * 100 / doc.documentElement.clientWidth) + "vw"
+  chatDisplay.style.bottom = chatDisplayBottom
+  chatDisplay.style.left = chatDisplayLeft
+  newChatPopup.style.bottom = chatDisplayBottom
+  newChatPopup.style.left = chatDisplayLeft
+  chatDisplay.style.width = chatBox.style.width
+  newChatPopup.style.width = chatBox.style.width
 }
 
 function updateChatDisplay(name: string, time: string[], message: string) {
@@ -497,8 +488,6 @@ export function removePlayerShipOnLeave(name: string){
 //https://stackoverflow.com/questions/251420/invoking-javascript-code-in-an-iframe-from-the-parent-page
 //https://www.reddit.com/r/javascript/comments/657ma6/attempting_to_call_parent_function_from_iframe_is/
 var scene: BABYLON.Scene;
-var wsOpen: boolean = false;
-var iframeLoaded: boolean = false;
 async function startGame(){
   console.log("start game")
 
@@ -528,6 +517,7 @@ function renderScene(){
     console.log("scene drawn")
     addKeyListeners()
     setupUI()
+    resizeChatDisplay()
     scene.afterRender = null
   }
 
