@@ -26,6 +26,7 @@ export function linkWsToGame(frame: HTMLIFrameElement, webSocket: WebSocket){
   ws = webSocket
   iframe = frame
   iframe.addEventListener("load", () => {
+    console.log("iframe loaded")
     doc = (<Window>iframe.contentWindow).document
     canvas = <HTMLCanvasElement>doc.body.children[0]
     BOAT_Y_POSITION = 5
