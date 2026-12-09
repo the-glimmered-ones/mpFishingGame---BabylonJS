@@ -217,8 +217,9 @@ function setupUI(){
   chatDisplay.style.position = "absolute"
   //const chatHeight = chatBox.getBoundingClientRect().height + Number(chatBox.style.marginTop.slice(0,1))//in px
   //const chatLeft = (chatBox.getBoundingClientRect().x)
+  console.log("height", chatBox.getBoundingClientRect().height, "x: ", chatBox.getBoundingClientRect().x)
   chatDisplayBottom = (Math.round(chatBox.getBoundingClientRect().height + Number(chatBox.style.marginTop.slice(0,1))) * 100 / doc.documentElement.clientHeight) + "vh"
-  chatDisplayLeft = (Math.round((chatBox.getBoundingClientRect().x)) * 100 / doc.documentElement.clientWidth) + "vw"
+  chatDisplayLeft = (Math.round(chatBox.getBoundingClientRect().x) * 100 / doc.documentElement.clientWidth) + "vw"
   chatDisplay.style.bottom = chatDisplayBottom//(Math.round(chatHeight) * 100 / iframe.document.documentElement.clientHeight) + "vh"//converting to viewport units
   chatDisplay.style.left = chatDisplayLeft//(Math.round(chatLeft) * 100 / iframe.document.documentElement.clientWidth) + "vw"
   chatDisplay.style.display = "flex"
