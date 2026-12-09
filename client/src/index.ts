@@ -36,7 +36,7 @@ addEventListener("load", () => {
         gameModule.linkWsToGame.call(gameFrame.contentDocument, gameFrame, ws)
         linkedWs = true
         setupEventListeners()
-        createInspectorToggle()
+        createInspectorToggle(gameFrame.contentDocument)
     }
 
     if (TESTING_LOCAL_MULTIPLAYER && ws.readyState == ws.OPEN) { link() }
@@ -183,25 +183,24 @@ ws.addEventListener("close", () => {
     window.location.reload()
 })
 
-const toggleInspector = <HTMLButtonElement>document.getElementById("toggleInspector")
-const sceneExplorer = <HTMLDivElement>document.getElementById("scene-explorer-host")
-const inspector = <HTMLDivElement>document.getElementById("inspector-host")
+
 let inspectorHidden: boolean = true
 
-function createInspectorToggle(){
+function createInspectorToggle(d: HTMLDocument){
+    const toggleInspector = <HTMLButtonElement>d.getElementById("toggleInspector")
+    const sceneExplorer = <HTMLDivElement>d.getElementById("scene-explorer-host")
+    const inspector = <HTMLDivElement>d.getElementById("inspector-host")
     inspector.style.display = "none"
     sceneExplorer.style.display = "none"
     toggleInspector.addEventListener("click", () => {
         if (inspectorHidden){
             inspector.style.display = "inherit"
             sceneExplorer.style.display = "inherit";
-            (<HTMLBodyElement>inspector.parentElement).style.display = ""
             inspectorHidden = false
         }
         else{
             inspector.style.display = "none"
             sceneExplorer.style.display = "none";
-            (<HTMLBodyElement>inspector.parentElement).style.display = "flex"
             inspectorHidden = true
         }
     })
