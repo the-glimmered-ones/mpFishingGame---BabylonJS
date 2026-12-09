@@ -521,7 +521,7 @@ function createLoadingScreenHTML(div: HTMLDivElement, text: string, color: strin
   div.style.fontSize = "80px"
   div.style.fontFamily = "cursive"
   div.style.fontWeight = "bold"
-  document.body.append(div)
+  doc.body.append(div)
   return div
 }
 
