@@ -31,15 +31,13 @@ addEventListener("load", () => {
         </body>
     </html>`;
     ws.addEventListener("open", () => {
-        console.log("opened");
         (() => {
             gameModule.linkWsToGame(gameFrame, ws)
-            console.log("linked")
         }).call(gameFrame.contentDocument)
         linkedWs = true
         setupEventListeners()
     })
-}, {"once":true})
+})
 
 
 const nameInput: HTMLInputElement = <HTMLInputElement>document.getElementById("nameInput");

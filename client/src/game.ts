@@ -28,7 +28,6 @@ export function linkWsToGame(frame: HTMLIFrameElement, webSocket: WebSocket){
   iframe.addEventListener("load", () => {
     doc = (<Window>iframe.contentWindow).document
     canvas = <HTMLCanvasElement>doc.body.children[0]
-    console.log("hi", canvas)
     BOAT_Y_POSITION = 5
     BOAT_SCALE = new BABYLON.Vector3(5,5,5)
     BOAT_STARTING_ROTATION = new BABYLON.Vector3(0, 4.712, 0)
@@ -37,7 +36,6 @@ export function linkWsToGame(frame: HTMLIFrameElement, webSocket: WebSocket){
 }
 var name: string = ""
 export function setJoinedWithName(joinName: string){
-  //console.log("set true")
   joinedWithName = true
   name = joinName
   canvas.focus()
@@ -48,7 +46,6 @@ var ground: BABYLON.GroundMesh
 var waterMesh: BABYLON.GroundMesh
 function createWaterScene(engine: BABYLON.Engine, canvas: HTMLCanvasElement) {
     var scene: BABYLON.Scene = new BABYLON.Scene(engine);
-    //console.log("scene created")
     //var camera = new BABYLON.ArcRotateCamera("Camera", 3 * Math.PI / 2, 8 * Math.PI / 45, 100, BABYLON.Vector3.Zero(), scene);
     camera = new BABYLON.FreeCamera("Camera", new BABYLON.Vector3(0,0,0), scene);
     //camera.attachControl(canvas, true);
@@ -219,7 +216,6 @@ function setupUI(){
   //const chatLeft = (chatBox.getBoundingClientRect().x)
   chatDisplayBottom = (Math.round(chatBox.getBoundingClientRect().height + Number(chatBox.style.marginTop.slice(0,1))) * 100 / doc.documentElement.clientHeight) + "vh"
   chatDisplayLeft = (Math.round((chatBox.getBoundingClientRect().x)) * 100 / doc.documentElement.clientWidth) + "vw"
-  //console.log("chat height " + chatHeight.toString() + "px " + (Math.round(chatHeight) * 100 / iframe.document.documentElement.clientHeight) + "vh")
   chatDisplay.style.bottom = chatDisplayBottom//(Math.round(chatHeight) * 100 / iframe.document.documentElement.clientHeight) + "vh"//converting to viewport units
   chatDisplay.style.left = chatDisplayLeft//(Math.round(chatLeft) * 100 / iframe.document.documentElement.clientWidth) + "vw"
   chatDisplay.style.display = "flex"
