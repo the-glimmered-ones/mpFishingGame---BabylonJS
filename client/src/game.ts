@@ -266,14 +266,11 @@ var chatDisplayBottom: string
 var chatDisplayLeft: string
 var chatDisplayWidth: string
 function resizeChatDisplay() {
-  console.log(chatBox.getBoundingClientRect(),document.documentElement.clientHeight, doc.documentElement.clientHeight)
-  console.log(doc.documentElement.clientHeight - chatBox.getBoundingClientRect().top)
   chatDisplayBottom = (doc.documentElement.clientHeight - chatBox.getBoundingClientRect().top) + "px"
   chatDisplayLeft = chatBox.getBoundingClientRect().left + "px"
   chatDisplayWidth = chatBox.getBoundingClientRect().width + "px"
   chatDisplay.style.width = chatDisplayWidth
   chatDisplay.style.bottom = chatDisplayBottom
-  console.log("bottom: ",chatDisplay.style.bottom)
   chatDisplay.style.left = chatDisplayLeft
   newChatPopup.style.width = chatDisplayWidth
   newChatPopup.style.bottom = chatDisplayBottom
