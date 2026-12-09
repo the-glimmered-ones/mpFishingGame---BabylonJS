@@ -272,6 +272,7 @@ function resizeChatDisplay() {
   chatDisplayLeft = chatBox.getBoundingClientRect().left + "px"
   chatDisplayWidth = chatBox.getBoundingClientRect().width + "px"
   chatDisplay.style.bottom = chatDisplayBottom
+  console.log("bottom: ",chatDisplay.style.bottom)
   chatDisplay.style.left = chatDisplayLeft
   newChatPopup.style.bottom = chatDisplayBottom
   newChatPopup.style.left = chatDisplayLeft
