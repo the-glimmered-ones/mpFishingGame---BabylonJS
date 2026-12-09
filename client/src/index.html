@@ -65,7 +65,7 @@
                 margin: 0;
                 border: 1px solid lightGray;
                 font-size: small;
-                text-align: center;
+                text-align: left;
             }
             .chatName{
                 font-weight: bold;
@@ -78,6 +78,28 @@
                 color: gray;
                 position: absolute;
                 right: 5px;
+            }
+            #chat-box{
+                background-color: saddlebrown;
+                width: 30vw;
+                border: outset brown 4px;
+                height: 3vh;
+                color: antiquewhite;
+            }
+            #chat-box:focus-visible{
+                outline: 1px solid;
+            }
+            #chat-box::placeholder{
+                color: lightgray;
+            }
+            #send-chat{
+                background-color: saddlebrown;
+                border: outset brown 4px;
+                width: 6vw; 
+                height: stretch;
+                color: antiqueWhite;
+                font-weight: bold;
+                padding: 5px 10px;
             }
         </style>
     </head>

@@ -184,14 +184,16 @@ function setupUI(){
   const ui_chat_table = doc.createElement("table")
   ui_chat_table.innerHTML = `
   <tr style="display: flex">
-  <td style="background-image:url('textures/ui/chatbox.png'); background-repeat: no-repeat; background-position: top right;background-size: 100% 100%;">
-      <input id="chat-box" type="text" placeholder="say somethings" style="margin:8px 15px;width: 30vw;height: 3vh">
+  <td>
+      <input id="chat-box" type="text" placeholder="say somethings">
     </td>
-  <td style="background-image:url('textures/ui/send-chat.png');background-repeat: no-repeat;background-position: top right;background-size: 100% 100%;">
-    <button id="send-chat" style="background-color: transparent; border: none; margin: 5px; width: 5vw; height: stretch;color: antiqueWhite;font-weight: bold;">
+  <td>
+    <button id="send-chat">
     Send</button>
   </td>
   </tr>`
+  //style="background-image:url('textures/ui/send-chat.png');background-repeat: no-repeat;background-position: top right;background-size: 100% 100%;"
+  //style="background-image:url('textures/ui/chatbox.png'); background-repeat: no-repeat; background-position: top right;background-size: 100% 100%;"
   ui_chat_table.style.position = "absolute"
   ui_chat_table.style.right = "0px"
   ui_chat_table.style.bottom = "0px"
