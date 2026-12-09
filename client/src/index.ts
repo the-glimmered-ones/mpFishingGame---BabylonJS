@@ -185,7 +185,7 @@ ws.addEventListener("close", () => {
 
 let inspectorHidden: boolean = true
 
-export function createInspectorToggle(d: HTMLDocument){
+export async function createInspectorToggle(d: HTMLDocument){
     const toggleInspector = <HTMLButtonElement>d.getElementById("toggleInspector")
     const sceneExplorer = <HTMLDivElement>d.getElementById("scene-explorer-host")
     const inspector = <HTMLDivElement>d.getElementById("inspector-host")
