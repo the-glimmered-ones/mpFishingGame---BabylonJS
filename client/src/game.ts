@@ -126,8 +126,6 @@ function createWaterScene(engine: BABYLON.Engine, canvas: HTMLCanvasElement) {
 var chatBox: HTMLInputElement
 var chatDisplay: HTMLDivElement 
 var newChatPopup: HTMLDivElement
-var chatDisplayBottom: string
-var chatDisplayLeft: string
 function setupUI(){
   const body = doc.body
   body.style.flexDirection = "row"
@@ -210,8 +208,6 @@ function setupUI(){
   chatDisplay.style.backgroundColor = "antiqueWhite"
   chatDisplay.style.border = "1px solid black"
   chatDisplay.style.position = "absolute"
-  console.log("height", chatBox.getBoundingClientRect().height, "x: ", chatBox.getBoundingClientRect().x)
-  console.log(chatBox)
   chatDisplay.style.display = "flex"
   chatDisplay.style.flexDirection = "column"
   chatDisplay.style.maxHeight = "30vh"
@@ -266,9 +262,13 @@ function setupUI(){
   }, {"capture": true})
 }
 
+var chatDisplayBottom: string
+var chatDisplayLeft: string
+var chatDisplayWidth: string
 function resizeChatDisplay() {
-  chatDisplayBottom = (Math.round(chatBox.getBoundingClientRect().height + Number(chatBox.style.marginTop.slice(0,1))) * 100 / doc.documentElement.clientHeight) + "vh"
-  chatDisplayLeft = (Math.round((chatBox.getBoundingClientRect().x)) * 100 / doc.documentElement.clientWidth) + "vw"
+  chatDisplayBottom = (document.documentElement.clientHeight - chatBox.getBoundingClientRect().top) + "px"
+  chatDisplayLeft = chatBox.getBoundingClientRect().left + "px"
+  chatDisplayWidth = chatBox.getBoundingClientRect().width + "px"
   chatDisplay.style.bottom = chatDisplayBottom
   chatDisplay.style.left = chatDisplayLeft
   newChatPopup.style.bottom = chatDisplayBottom
