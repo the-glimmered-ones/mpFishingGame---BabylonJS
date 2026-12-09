@@ -388,7 +388,7 @@ async function loadBoatMesh(scene: BABYLON.Scene, pos: BABYLON.Vector3){
     boatMesh.position = pos
 
     if (boatMesh){
-      addBoat(boatMesh, new BABYLON.Vector3(0, BOAT_Y_POSITION, 0), BOAT_SCALE, BOAT_STARTING_ROTATION, [oceanCamera, shipCamera]);
+      addBoat(boatMesh, new BABYLON.Vector3(0, BOAT_Y_POSITION, 0), BOAT_STARTING_ROTATION, [oceanCamera, shipCamera]);
     }
     return
 }
@@ -421,7 +421,7 @@ async function loadCompassMesh(scene: BABYLON.Scene){
   })
 }
 
-function addBoat(mesh: BABYLON.Mesh, pos: BABYLON.Vector3, scale: BABYLON.Vector3, rotation: BABYLON.Vector3, cameras?: BABYLON.FreeCamera[]){
+function addBoat(mesh: BABYLON.Mesh, pos: BABYLON.Vector3, rotation: BABYLON.Vector3, cameras?: BABYLON.FreeCamera[]){
   boatRoot = new BABYLON.TransformNode("boatTransform");
   boatObj = mesh
   //console.log(mesh)

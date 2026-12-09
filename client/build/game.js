@@ -246928,6 +246928,7 @@ function linkWsToGame(frame, webSocket) {
   iframe.addEventListener("load", () => {
     doc = iframe.contentWindow.document;
     canvas = doc.body.children[0];
+    console.log("hi", canvas);
     BOAT_Y_POSITION = 5;
     BOAT_SCALE = new BABYLON.Vector3(5, 5, 5);
     BOAT_STARTING_ROTATION = new BABYLON.Vector3(0, 4.712, 0);
@@ -247079,6 +247080,14 @@ function setupUI() {
   chatDisplay.style.overflowWrap = "anywhere";
   chatDisplay.style.visibility = "hidden";
   body.appendChild(chatDisplay);
+  window.addEventListener("resize", () => {
+    chatDisplayBottom = Math.round(chatBox.getBoundingClientRect().height + Number(chatBox.style.marginTop.slice(0, 1))) * 100 / doc.documentElement.clientHeight + "vh";
+    chatDisplayLeft = Math.round(chatBox.getBoundingClientRect().x) * 100 / doc.documentElement.clientWidth + "vw";
+    chatDisplay.style.bottom = chatDisplayBottom;
+    chatDisplay.style.left = chatDisplayLeft;
+    newChatPopup.style.bottom = chatDisplayBottom;
+    newChatPopup.style.left = chatDisplayLeft;
+  });
   newChatPopup = document.createElement("div");
   newChatPopup.style.backgroundColor = "antiqueWhite";
   newChatPopup.style.border = "1px solid black";
@@ -247318,60 +247327,46 @@ function removePlayerShipOnLeave(name) {
   }
 }
 var scene;
-var wsOpen = false;
-var iframeLoaded = false;
 function startGame() {
   console.log("start game");
   if (ws.readyState == ws.OPEN) {
-    wsOpen = true;
     tryRender();
-  }
-  if (doc.readyState == "complete") {
-    iframeLoaded = true;
-    tryRender();
-  } else {
-    doc.addEventListener("load", () => {
-      iframeLoaded = true;
-      tryRender();
-    });
   }
 }
 function tryRender() {
-  if (wsOpen && iframeLoaded) {
-    engine = new BABYLON.Engine(canvas, true);
-    let createScene = createWaterScene;
-    if (!createScene)
-      throw new Error("No createScene() export found.");
-    scene = createWaterScene(engine, canvas);
-    engine.runRenderLoop(() => scene.render());
-    scene.afterRender = () => {
-      gameLoaded = true;
-      addEventListener("resize", () => {
-        if (engine) {
-          engine.resize();
-        }
-      });
-      scene.debugLayer.show();
-      joinedWithName = false;
-      console.log("scene drawn");
-      addKeyListeners();
-      setupUI();
-      scene.afterRender = null;
-    };
-    scene.onNewMeshAddedObservable.add(() => {
-      let mesh = scene.meshes.find((mesh) => {
-        return mesh.name == "__root__";
-      });
-      if (mesh) {
-        if (mesh.getChildren()) {
-          for (let child of mesh.getChildren()) {
-            child.parent = null;
-          }
-        }
-        mesh.dispose();
+  engine = new BABYLON.Engine(canvas, true);
+  let createScene = createWaterScene;
+  if (!createScene)
+    throw new Error("No createScene() export found.");
+  scene = createWaterScene(engine, canvas);
+  engine.runRenderLoop(() => scene.render());
+  scene.afterRender = () => {
+    gameLoaded = true;
+    addEventListener("resize", () => {
+      if (engine) {
+        engine.resize();
       }
     });
-  }
+    scene.debugLayer.show();
+    joinedWithName = false;
+    console.log("scene drawn");
+    addKeyListeners();
+    setupUI();
+    scene.afterRender = null;
+  };
+  scene.onNewMeshAddedObservable.add(() => {
+    let mesh = scene.meshes.find((mesh) => {
+      return mesh.name == "__root__";
+    });
+    if (mesh) {
+      if (mesh.getChildren()) {
+        for (let child of mesh.getChildren()) {
+          child.parent = null;
+        }
+      }
+      mesh.dispose();
+    }
+  });
 }
 var shipView = false;
 function changeShipView() {
@@ -247694,14 +247689,6 @@ async function queueClientAction() {
     newRotation = 0;
   }
 }
-window.addEventListener("resize", () => {
-  chatDisplayBottom = Math.round(chatBox.getBoundingClientRect().height + Number(chatBox.style.marginTop.slice(0, 1))) * 100 / doc.documentElement.clientHeight + "vh";
-  chatDisplayLeft = Math.round(chatBox.getBoundingClientRect().x) * 100 / doc.documentElement.clientWidth + "vw";
-  chatDisplay.style.bottom = chatDisplayBottom;
-  chatDisplay.style.left = chatDisplayLeft;
-  newChatPopup.style.bottom = chatDisplayBottom;
-  newChatPopup.style.left = chatDisplayLeft;
-});
 export {
   addOtherBoat,
   displayInboundChat,
