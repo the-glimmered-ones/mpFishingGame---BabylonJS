@@ -515,13 +515,13 @@ function createLoadingScreenHTML(div: HTMLDivElement, text: string, color: strin
   div.style.width = "100vw"
   div.style.height = "100vh"
   div.style.backgroundColor = color
-  div.style.justifyItems = "center"
   div.style.textAlign = "center"
   div.textContent = text
   div.style.color = "white"
   div.style.fontSize = "80px"
   div.style.fontFamily = "cursive"
   div.style.fontWeight = "bold"
+  document.body.append(div)
   return div
 }
 
