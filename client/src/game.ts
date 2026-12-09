@@ -282,9 +282,9 @@ function setupUI(){
   }, {"capture": true})
 }
 
-function updateChatDisplay(name: string, sent: string[], message: string) {
-  const newMsgHtml = `<p style="padding:3px; margin: 0; border: 1px solid lightGray; font-size: small">
-  <span id="name" style="font-weight: bold; text-decoration: underline;">${name}:</span><span style="font-style:italic; color: gray; position: absolute; right: 3px;">${sent[0]}:${sent[1]}</span>
+function updateChatDisplay(name: string, time: string[], message: string) {
+  const newMsgHtml = `<p class="chatMessage">
+  <span id="name" class="chatName">${name}:</span><span class="chatTime">${time[0]}:${time[1]}</span>
   <br>${message}
   </p>`
   chatDisplay.innerHTML += newMsgHtml
