@@ -267,6 +267,7 @@ var chatDisplayLeft: string
 var chatDisplayWidth: string
 function resizeChatDisplay() {
   console.log(chatBox.getBoundingClientRect(),document.documentElement.clientHeight, doc.documentElement.clientHeight)
+  console.log(doc.documentElement.clientHeight - chatBox.getBoundingClientRect().top)
   chatDisplayBottom = (doc.documentElement.clientHeight - chatBox.getBoundingClientRect().top) + "px"
   chatDisplayLeft = chatBox.getBoundingClientRect().left + "px"
   chatDisplayWidth = chatBox.getBoundingClientRect().width + "px"
