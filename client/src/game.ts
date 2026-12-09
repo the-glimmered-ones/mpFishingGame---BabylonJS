@@ -3,7 +3,6 @@ import { PlayerLocation, GlobalClientLocation, ChatMessage } from "@shared/Const
 import "babylonjs-gui";
 import "@babylonjs/materials/custom/customMaterial";
 import "@babylonjs/materials/custom/pbrCustomMaterial";
-import { RotationGizmo, TestBase64DataUrl } from "babylonjs";
 var ws: WebSocket;
 var iframe: HTMLIFrameElement;
 var doc: Document = window.document;
@@ -287,7 +286,7 @@ function updateChatDisplay(name: string, sent: string[], message: string) {
 
   if (chatDisplay.style.visibility == "hidden"){
     newChatPopup.style.visibility = "visible"
-    window.clearTimeout()//TODO ???ss
+    window.clearTimeout()//TODO ???
     setTimeout(() => {
       newChatPopup.innerHTML = ""
       newChatPopup.style.visibility = "hidden"

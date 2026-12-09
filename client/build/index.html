@@ -248058,6 +248058,7 @@ addEventListener("load", () => {
   ws2.addEventListener("open", () => {
     (() => {
       linkWsToGame(gameFrame, ws2);
+      console.log("linked");
     }).call(gameFrame.contentDocument);
     linkedWs = true;
     setupEventListeners();
