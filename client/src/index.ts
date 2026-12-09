@@ -6,7 +6,7 @@ export const ws: WebSocket = new WebSocket("/")
 
 var gameFrameWindow: Window
 var linkedWs: boolean = false
-const gameModule = await import("./game.js")
+const gameModule = await import("./game")
 addEventListener("load", () => {
     const gameFrame: HTMLIFrameElement = <HTMLIFrameElement>document.getElementById("gameFrame")
     gameFrameWindow = <Window>gameFrame.contentWindow

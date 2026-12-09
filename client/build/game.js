@@ -247327,13 +247327,17 @@ function removePlayerShipOnLeave(name) {
   }
 }
 var scene;
-function startGame() {
+async function startGame() {
   console.log("start game");
-  if (ws.readyState == ws.OPEN) {
-    tryRender();
+  let rendered = false;
+  while (!rendered) {
+    if (ws.readyState == ws.OPEN) {
+      rendered = true;
+      renderScene();
+    }
   }
 }
-function tryRender() {
+function renderScene() {
   engine = new BABYLON.Engine(canvas, true);
   let createScene = createWaterScene;
   if (!createScene)
