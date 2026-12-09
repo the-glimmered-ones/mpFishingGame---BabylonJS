@@ -9,7 +9,7 @@ Bun.build({
 Bun.build({
     entrypoints: ["client/src/index.html"],//, "client/src/game.html"], 
     target: 'browser',
-    compile: true,   
+    compile: true,
     outdir: 'client/build/',
     //minify: true,
 });

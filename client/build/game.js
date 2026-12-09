@@ -247222,7 +247222,7 @@ async function loadBoatMesh(scene, pos) {
   }
   boatMesh.position = pos;
   if (boatMesh) {
-    addBoat(boatMesh, new BABYLON.Vector3(0, BOAT_Y_POSITION, 0), BOAT_SCALE, BOAT_STARTING_ROTATION, [oceanCamera, shipCamera]);
+    addBoat(boatMesh, new BABYLON.Vector3(0, BOAT_Y_POSITION, 0), BOAT_STARTING_ROTATION, [oceanCamera, shipCamera]);
   }
   return;
 }
@@ -247255,7 +247255,7 @@ async function loadCompassMesh(scene) {
     }
   });
 }
-function addBoat(mesh, pos, scale, rotation, cameras) {
+function addBoat(mesh, pos, rotation, cameras) {
   boatRoot = new BABYLON.TransformNode("boatTransform");
   boatObj = mesh;
   if (cameras) {

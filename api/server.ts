@@ -33,28 +33,13 @@ const PORT = 2323
 const TEXTURE_PATH = "https://iysdfde90h9fym8u.public.blob.vercel-storage.com/textures/"//"./shared/textures/"
 const chatHistory: ChatMessage[] = []
 
-async function serveRes(url: string, subfolder: string = ""){
-    let filePath = url.slice(url.indexOf("/textures/" + subfolder) + ("/textures/" + subfolder).length)
-    //console.log(url, filePath)
-    //const foundTexture = (await readdir(TEXTURE_PATH + subfolder, {withFileTypes: true})).find((texture) => { return texture.name == filePath}) //doesn't work for subfolders
-    const foundTexture = new URL(TEXTURE_PATH + subfolder + filePath)
-    //console.log(foundTexture)
-    if (foundTexture){
-        return new Response(await (await Bun.fetch(foundTexture)).blob())
-    }
-    else{
-        return new Response("404 not found")
-    }
-}
-
 const server = Bun.serve({
     port: PORT,
     //hostname: HOST_NAME,
     routes: {
         "/": page,
-        "/textures/ui/*": ({url}) => {return serveRes(url, "ui/")},
-        "/textures/TropicalSunnyDay/*": ({url}) => {return serveRes(url, "TropicalSunnyDay/")},
-        "/textures/*": ({url}) => {return serveRes(url)},
+        "/textures/*": (req) => { let file = Bun.file("./shared" + new URL(req.url).pathname); return new Response(file)},
+        "/*": new Response("no route assigned")
     },
     fetch(req, server) {
         // upgrade the request to a WebSocket
