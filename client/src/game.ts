@@ -32,6 +32,7 @@ export function linkWsToGame(frame: HTMLIFrameElement, webSocket: WebSocket){
     BOAT_Y_POSITION = 5
     BOAT_SCALE = new BABYLON.Vector3(5,5,5)
     BOAT_STARTING_ROTATION = new BABYLON.Vector3(0, 4.712, 0)
+    iframeLoaded = true
     startGame()
   }, {"once":true})
 }
@@ -495,7 +496,7 @@ function startGame(){
   if (ws.readyState == ws.OPEN){
     //console.log("ws open")
     wsOpen = true
-    //tryRender()
+    tryRender()
   }
   // else{
   //   ws.addEventListener("open", () => {
@@ -505,18 +506,18 @@ function startGame(){
   //   })
   // }
 
-  if (doc.readyState == "complete"){
-    iframeLoaded = true
-    //console.log("iframe loaded")
-    tryRender()
-  }
-  else{
-    doc.addEventListener("load", () => {
-      iframeLoaded = true
-      //console.log("iframe loaded")
-      tryRender()
-    })
-  }
+  // if (doc.readyState == "complete"){
+  //   iframeLoaded = true
+  //   //console.log("iframe loaded")
+  //   tryRender()
+  // }
+  // else{
+  //   doc.addEventListener("load", () => {
+  //     iframeLoaded = true
+  //     //console.log("iframe loaded")
+  //     tryRender()
+  //   })
+  // }
 }
 
 function tryRender(){
