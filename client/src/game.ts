@@ -895,6 +895,7 @@ async function queueClientAction(){
     //console.log(velocity)
     await currentAction()
     boatObj.locallyTranslate(new BABYLON.Vector3(velocity, 0, 0))
+    resizeChatDisplay()
 
     ws.send(
       JSON.stringify(
