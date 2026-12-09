@@ -3,6 +3,7 @@ import { PlayerLocation, GlobalClientLocation, ChatMessage } from "@shared/Const
 import "babylonjs-gui";
 import "@babylonjs/materials/custom/customMaterial";
 import "@babylonjs/materials/custom/pbrCustomMaterial";
+import { createInspectorToggle } from ".";
 var ws: WebSocket;
 var iframe: HTMLIFrameElement;
 var doc: Document = window.document;
@@ -32,6 +33,7 @@ export function linkWsToGame(frame: HTMLIFrameElement, webSocket: WebSocket){
     BOAT_Y_POSITION = 5
     BOAT_SCALE = new BABYLON.Vector3(5,5,5)
     BOAT_STARTING_ROTATION = new BABYLON.Vector3(0, 4.712, 0)
+    createInspectorToggle(doc)
     startGame()
   }, {"once":true})
 }

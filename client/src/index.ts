@@ -36,7 +36,6 @@ addEventListener("load", () => {
         gameModule.linkWsToGame.call(gameFrame.contentDocument, gameFrame, ws)
         linkedWs = true
         setupEventListeners()
-        createInspectorToggle(gameFrame.contentDocument)
     }
 
     if (TESTING_LOCAL_MULTIPLAYER && ws.readyState == ws.OPEN) { link() }
@@ -186,7 +185,7 @@ ws.addEventListener("close", () => {
 
 let inspectorHidden: boolean = true
 
-function createInspectorToggle(d: HTMLDocument){
+export function createInspectorToggle(d: HTMLDocument){
     const toggleInspector = <HTMLButtonElement>d.getElementById("toggleInspector")
     const sceneExplorer = <HTMLDivElement>d.getElementById("scene-explorer-host")
     const inspector = <HTMLDivElement>d.getElementById("inspector-host")
