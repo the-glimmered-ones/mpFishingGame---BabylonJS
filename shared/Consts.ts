@@ -46,12 +46,23 @@ export class GlobalClientLocation{
     }
 }
 
+class Time{
+    hours: number = 0
+    minutes: number = 0
+    constructor(hours: number, minutes: number){
+        this.hours = hours
+        this.minutes = minutes
+    }
+}
+
 export class ChatMessage{
     name: string = ""
     msg: string = ""
-    time: number[] = [new Date().getHours(), new Date().getMinutes()]
+    time: Time = new Time(new Date().getHours(), new Date().getMinutes())
     constructor(name: string, msg: string){
         this.name = name
         this.msg = msg
     }
 }
+
+export const TESTING_LOCAL_MULTIPLAYER: boolean = true

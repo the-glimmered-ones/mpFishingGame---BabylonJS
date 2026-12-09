@@ -315,7 +315,7 @@ function sendChat(msg: string){
 export function displayInboundChat(message: ChatMessage){
   if (message.name != name){
     chatHistory.push(message)
-    updateChatDisplay(message.name, [message.time[0].toString(), message.time[1].toString()], message.msg)
+    updateChatDisplay(message.name, [message.time.hours.toString(), message.time.minutes.toString()], message.msg)
   }
 }
 

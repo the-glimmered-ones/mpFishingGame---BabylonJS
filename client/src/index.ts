@@ -1,4 +1,4 @@
-import { ChatMessage, GlobalClientLocation, ShipTypes } from "@shared/Consts";
+import { ChatMessage, GlobalClientLocation, ShipTypes, TESTING_LOCAL_MULTIPLAYER } from "@shared/Consts";
 import { ClientPacketTypes, ServerPacketTypes, ClientPacket, ServerPacket } from "@shared/PacketTypes";
 
 //export const ws: WebSocket = new WebSocket("ws://localhost:2323")
@@ -31,12 +31,16 @@ addEventListener("load", () => {
             <canvas id=renderCanvas></canvas>
         </body>
     </html>`;
-    ws.addEventListener("open", () => {
+
+    function link (){
         console.log("linked")
         gameModule.linkWsToGame.call(gameFrame.contentDocument, gameFrame, ws)
         linkedWs = true
         setupEventListeners()
-    })
+    }
+
+    if (TESTING_LOCAL_MULTIPLAYER && ws.readyState == ws.OPEN) { link }
+    ws.addEventListener("open", link)
 }, {"once":true})
 
 

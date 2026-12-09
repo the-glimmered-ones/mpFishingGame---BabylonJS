@@ -1,4 +1,4 @@
-import { ShipTypes, PlayerLocation, GlobalClientLocation, ChatMessage } from "@shared/Consts";
+import { ShipTypes, PlayerLocation, GlobalClientLocation, ChatMessage, TESTING_LOCAL_MULTIPLAYER } from "@shared/Consts";
 import { ClientPacketTypes, ServerPacketTypes, ClientPacket, ServerPacket } from "@shared/PacketTypes";
 import page from "@build/index.html"
 // import { readdir } from "node:fs/promises";
@@ -28,14 +28,11 @@ class ClientData {
 const clients: Client[] = [] 
 const nameList: string[] = []
 console.log("server file reached")
-const HOST_NAME = "localhost"
 const PORT = 2323
-const TEXTURE_PATH = "https://iysdfde90h9fym8u.public.blob.vercel-storage.com/textures/"//"./shared/textures/"
 const chatHistory: ChatMessage[] = []
 
 const server = Bun.serve({
     port: PORT,
-    //hostname: HOST_NAME,
     routes: {
         "/": page,
         "/textures/*": (req) => { let file = Bun.file("./shared" + new URL(req.url).pathname); return new Response(file)},
@@ -64,12 +61,14 @@ const server = Bun.serve({
             //TODO: instead of the dupe stuff, show them an error if the ip is already found in another client
             if (ws.data){ //DISABLED DUPE REPLACEMENT FOR LOCAL TESTING
                  ws.data.client.ws = ws
-                // var dupedClient: Client = new Client();
-                // if (clients.find((client) => { dupedClient = client; return ws.remoteAddress == client.ws.remoteAddress; })){
-                //     clients[clients.indexOf(dupedClient)] =  ws.data.client
-                //     nameList[clients.indexOf(dupedClient)] = ws.data.client.name
-                //     console.log("user replaced")
-                // }
+                if (!TESTING_LOCAL_MULTIPLAYER){
+                    var dupedClient: Client = new Client();
+                    if (clients.find((client) => { dupedClient = client; return ws.remoteAddress == client.ws.remoteAddress; })){
+                        clients[clients.indexOf(dupedClient)] =  ws.data.client
+                        nameList[clients.indexOf(dupedClient)] = ws.data.client.name
+                        console.log("user replaced")
+                    }
+                }
                 clients.push(ws.data.client)
                 nameList.push(ws.data.client.name)
                 console.log("user connect")
@@ -164,7 +163,6 @@ const server = Bun.serve({
             case ClientPacketTypes.SEND_CHAT:
                 //TODO censor chat w that one library, push to list, then send out to all clients
                 //msg time should be handled server-side
-                // const { RegExpMatcher, TextCensor, englishDataset, englishRecommendedTransformers } = require('obscenity');
                 var chatMessage: ChatMessage = msg.data
                 const censor = new TextCensor()
                 const matcher = new RegExpMatcher({
@@ -173,7 +171,7 @@ const server = Bun.serve({
                 })
                 const matches = matcher.getAllMatches(chatMessage.msg)
                 chatMessage = new ChatMessage(chatMessage.name, censor.applyTo(chatMessage.msg, matches))
-                console.log(`<${chatMessage.time[0]}:${chatMessage.time[1]}> ${chatMessage.name}: ${chatMessage.msg}`)
+                console.log(`<${chatMessage.time.hours}:${chatMessage.time.minutes}> ${chatMessage.name}: ${chatMessage.msg}`)
                 chatHistory.push(chatMessage)
                 for (let client of clients){
                     //if (client.ws.remoteAddress != ws.remoteAddress){
