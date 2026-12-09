@@ -495,7 +495,7 @@ function startGame(){
   if (ws.readyState == ws.OPEN){
     //console.log("ws open")
     wsOpen = true
-    tryRender()
+    //tryRender()
   }
   // else{
   //   ws.addEventListener("open", () => {
