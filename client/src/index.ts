@@ -32,14 +32,14 @@ addEventListener("load", () => {
         </body>
     </html>`;
 
-    function link (){
+    function link() {
         console.log("linked")
         gameModule.linkWsToGame.call(gameFrame.contentDocument, gameFrame, ws)
         linkedWs = true
         setupEventListeners()
     }
 
-    if (TESTING_LOCAL_MULTIPLAYER && ws.readyState == ws.OPEN) { link }
+    if (TESTING_LOCAL_MULTIPLAYER && ws.readyState == ws.OPEN) { link() }
     ws.addEventListener("open", link)
 }, {"once":true})
 
