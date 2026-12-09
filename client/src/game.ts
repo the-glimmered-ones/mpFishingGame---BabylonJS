@@ -271,11 +271,11 @@ function resizeChatDisplay() {
   chatDisplayBottom = (doc.documentElement.clientHeight - chatBox.getBoundingClientRect().top) + "px"
   chatDisplayLeft = chatBox.getBoundingClientRect().left + "px"
   chatDisplayWidth = chatBox.getBoundingClientRect().width + "px"
-  chatDisplay.style.width = chatBox.style.width
-  newChatPopup.style.width = chatBox.style.width
+  chatDisplay.style.width = chatDisplayWidth
   chatDisplay.style.bottom = chatDisplayBottom
   console.log("bottom: ",chatDisplay.style.bottom)
   chatDisplay.style.left = chatDisplayLeft
+  newChatPopup.style.width = chatDisplayWidth
   newChatPopup.style.bottom = chatDisplayBottom
   newChatPopup.style.left = chatDisplayLeft
 }
@@ -299,6 +299,7 @@ function updateChatDisplay(name: string, time: string[], message: string) {
 }
 
 function sendChat(msg: string){
+  resizeChatDisplay()
   if (msg == "") { return; }
   const message = new ChatMessage(name, msg)
   chatHistory.push(message)
@@ -895,7 +896,6 @@ async function queueClientAction(){
     //console.log(velocity)
     await currentAction()
     boatObj.locallyTranslate(new BABYLON.Vector3(velocity, 0, 0))
-    resizeChatDisplay()
 
     ws.send(
       JSON.stringify(
