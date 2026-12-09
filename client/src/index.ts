@@ -31,6 +31,7 @@ addEventListener("load", () => {
         </body>
     </html>`;
     ws.addEventListener("open", () => {
+        console.log("opened");
         (() => {
             gameModule.linkWsToGame(gameFrame, ws)
             console.log("linked")

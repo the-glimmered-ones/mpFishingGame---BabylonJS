@@ -28,7 +28,7 @@ export function linkWsToGame(frame: HTMLIFrameElement, webSocket: WebSocket){
   iframe.addEventListener("load", () => {
     doc = (<Window>iframe.contentWindow).document
     canvas = <HTMLCanvasElement>doc.body.children[0]
-    //console.log("hi", canvas)
+    console.log("hi", canvas)
     BOAT_Y_POSITION = 5
     BOAT_SCALE = new BABYLON.Vector3(5,5,5)
     BOAT_STARTING_ROTATION = new BABYLON.Vector3(0, 4.712, 0)
