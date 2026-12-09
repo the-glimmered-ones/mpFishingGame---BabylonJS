@@ -4,6 +4,7 @@ import page from "@build/index.html"
 // import { readdir } from "node:fs/promises";
 import { RegExpMatcher, TextCensor, englishDataset, englishRecommendedTransformers } from "obscenity";
 
+//TODO: STOP RELYING ON VERCEL AND HOST FILES LOCALLY
 
 class Client {
     ws: any
@@ -48,7 +49,7 @@ async function serveRes(url: string, subfolder: string = ""){
 
 const server = Bun.serve({
     port: PORT,
-    hostname: HOST_NAME,
+    //hostname: HOST_NAME,
     routes: {
         "/": page,
         "/textures/ui/*": ({url}) => {return serveRes(url, "ui/")},
