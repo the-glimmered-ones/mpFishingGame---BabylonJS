@@ -75,6 +75,7 @@ function createWaterScene(engine: BABYLON.Engine, canvas: HTMLCanvasElement) {
     ground.material = groundMaterial;
 
     waterMesh = BABYLON.CreateGround("waterMesh", { width: 512, height: 512, subdivisions: 32}, scene);
+    // @ts-expect-error
     var water = new BABYLON.WaterMaterial("water", scene);
     water.bumpTexture = new BABYLON.Texture("textures/waterbump.png", scene);
     water.windForce = 15;
@@ -497,16 +498,19 @@ export function removePlayerShipOnLeave(name: string){
 var scene: BABYLON.Scene;
 var wsOpen: boolean = false;
 var iframeLoaded: boolean = false;
-function startGame(){
+async function startGame(){
   console.log("start game")
 
-  if (ws.readyState == ws.OPEN){
-    //console.log("ws open")
-    tryRender()
+  let rendered = false
+  while (!rendered) {
+    if (ws.readyState == ws.OPEN){
+      rendered = true
+      renderScene()
+    }
   }
 }
 
-function tryRender(){
+function renderScene(){
   engine = new BABYLON.Engine(canvas, true); //,{ preserveDrawingBuffer: true, stencil: true });
   let createScene = createWaterScene;// || mod.default;
   // if (!createScene && mod.Playground?.CreateScene) createScene = (e,c)=>mod.Playground.CreateScene(e,c);
