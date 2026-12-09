@@ -35,6 +35,7 @@ export function linkWsToGame(frame: HTMLIFrameElement, webSocket: WebSocket){
     startGame()
   }, {"once":true})
 }
+
 var name: string = ""
 export function setJoinedWithName(joinName: string){
   joinedWithName = true
@@ -501,8 +502,17 @@ async function startGame(){
   }
 }
 
+class LoadingScreen implements BABYLON.ILoadingScreen {
+  loadingUIBackgroundColor: string = "#20648C"
+  loadingUIText: string = "Scene is loading..."
+
+  displayLoadingUI() { alert(this.loadingUIText) }
+  hideLoadingUI() { alert("Loaded!") }
+}
+
 function renderScene(){
   engine = new BABYLON.Engine(canvas, true); //,{ preserveDrawingBuffer: true, stencil: true });
+  engine.loadingScreen = new LoadingScreen()
   let createScene = createWaterScene;// || mod.default;
   // if (!createScene && mod.Playground?.CreateScene) createScene = (e,c)=>mod.Playground.CreateScene(e,c);
   if (!createScene) throw new Error('No createScene() export found.');
