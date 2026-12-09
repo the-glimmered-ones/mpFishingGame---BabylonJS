@@ -268,7 +268,8 @@ var chatDisplayWidth: string
 function resizeChatDisplay() {
   console.log(chatBox.getBoundingClientRect(),document.documentElement.clientHeight)
   let top = chatBox.getBoundingClientRect().top
-  chatDisplayBottom = (document.documentElement.clientHeight - top) + "px"
+  let height = Number.parseInt(iframe.style.height.substring(0, iframe.style.height.indexOf("px")))
+  chatDisplayBottom = (height - top) + "px"
   chatDisplayLeft = chatBox.getBoundingClientRect().left + "px"
   chatDisplayWidth = chatBox.getBoundingClientRect().width + "px"
   chatDisplay.style.bottom = chatDisplayBottom
