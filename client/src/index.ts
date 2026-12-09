@@ -9,6 +9,7 @@ var linkedWs: boolean = false
 const gameModule = await import("./game")
 addEventListener("load", () => {
     const gameFrame: HTMLIFrameElement = <HTMLIFrameElement>document.getElementById("gameFrame")
+    console.log(gameFrame)
     gameFrameWindow = <Window>gameFrame.contentWindow
     gameFrameWindow.name = "gameFrameWindow"
     gameFrame.srcdoc =  `
@@ -31,13 +32,11 @@ addEventListener("load", () => {
         </body>
     </html>`;
     ws.addEventListener("open", () => {
-        (() => {
-            gameModule.linkWsToGame(gameFrame, ws)
-        }).call(gameFrame.contentDocument)
+        gameModule.linkWsToGame.call(gameFrame.contentDocument, gameFrame, ws)
         linkedWs = true
         setupEventListeners()
     })
-})
+}, {"once":true})
 
 
 const nameInput: HTMLInputElement = <HTMLInputElement>document.getElementById("nameInput");
