@@ -36,7 +36,7 @@ addEventListener("load", () => {
         linkedWs = true
         setupEventListeners()
     })
-}, {"once":true})
+})
 
 
 const nameInput: HTMLInputElement = <HTMLInputElement>document.getElementById("nameInput");
