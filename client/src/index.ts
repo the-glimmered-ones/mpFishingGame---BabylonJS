@@ -33,7 +33,10 @@ addEventListener("load", () => {
 
     function link() {
         console.log("linked")
-        gameModule.linkWsToGame.call(gameFrame.contentDocument, gameFrame, ws)
+        let d = <HTMLDocument>gameFrame.contentDocument
+        gameModule.linkWsToGame.call(d, gameFrame, ws)
+        let inspectors = createInspectorToggle.call(d, d)
+        addInspectorToggleListeners(inspectors[0], inspectors[1])
         linkedWs = true
         setupEventListeners()
     }
@@ -184,13 +187,17 @@ ws.addEventListener("close", () => {
 
 
 let inspectorHidden: boolean = true
+const toggleInspector = <HTMLButtonElement>document.getElementById("toggleInspector")
 
-export async function createInspectorToggle(d: HTMLDocument){
-    const toggleInspector = <HTMLButtonElement>d.getElementById("toggleInspector")
+export function createInspectorToggle(d: HTMLDocument): Array<HTMLDivElement> {
     const sceneExplorer = <HTMLDivElement>d.getElementById("scene-explorer-host")
     const inspector = <HTMLDivElement>d.getElementById("inspector-host")
     inspector.style.display = "none"
     sceneExplorer.style.display = "none"
+    return new Array(inspector, sceneExplorer)
+}
+
+function addInspectorToggleListeners(inspector: HTMLDivElement, sceneExplorer: HTMLDivElement){
     toggleInspector.addEventListener("click", () => {
         if (inspectorHidden){
             inspector.style.display = "inherit"
