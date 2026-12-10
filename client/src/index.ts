@@ -192,6 +192,7 @@ const toggleInspector = <HTMLButtonElement>document.getElementById("toggleInspec
 export function createInspectorToggle(d: HTMLDocument): Array<HTMLDivElement> {
     const sceneExplorer = <HTMLDivElement>d.getElementById("scene-explorer-host")
     const inspector = <HTMLDivElement>d.getElementById("inspector-host")
+    console.log(d)
     inspector.style.display = "none"
     sceneExplorer.style.display = "none"
     return new Array(inspector, sceneExplorer)
