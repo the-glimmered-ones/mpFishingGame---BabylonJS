@@ -37,6 +37,15 @@ export function linkWsToGame(frame: HTMLIFrameElement, webSocket: WebSocket){
   }, {"once":true})
 }
 
+export function createInspectorToggle(d: HTMLDocument): Array<HTMLDivElement> {
+    const sceneExplorer = <HTMLDivElement>d.getElementById("scene-explorer-host")
+    const inspector = <HTMLDivElement>d.getElementById("inspector-host")
+    console.log(d)
+    inspector.style.display = "none"
+    sceneExplorer.style.display = "none"
+    return new Array(inspector, sceneExplorer)
+}
+
 var name: string = ""
 export function setJoinedWithName(joinName: string){
   joinedWithName = true
