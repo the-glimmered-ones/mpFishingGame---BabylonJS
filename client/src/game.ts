@@ -527,13 +527,14 @@ function startGame(){
 class LoadingScreen implements BABYLON.ILoadingScreen {
   loadingUIBackgroundColor: string = "#20648C"
   loadingUIText: string = "Scene is loading..."
-  div: HTMLDivElement = document.createElement("div")
+  div: HTMLDivElement = createLoadingScreenHTML(this.loadingUIText, this.loadingUIBackgroundColor)
 
-  displayLoadingUI() { this.div = createLoadingScreenHTML(this.div, this.loadingUIText, this.loadingUIBackgroundColor) }
+  displayLoadingUI() { doc.body.append(this.div) }
   hideLoadingUI() { this.div.remove() }
 }
 
-function createLoadingScreenHTML(div: HTMLDivElement, text: string, color: string): HTMLDivElement{
+function createLoadingScreenHTML(text: string, color: string): HTMLDivElement{
+  const div = document.createElement("div")
   div.style.width = "100vw"
   div.style.height = "100vh"
   div.style.backgroundColor = color
@@ -544,7 +545,8 @@ function createLoadingScreenHTML(div: HTMLDivElement, text: string, color: strin
   div.style.fontFamily = "cursive"
   div.style.fontWeight = "bold"
   div.style.zIndex = "99"
-  doc.body.append(div)
+  div.id = "loading"
+  console.log(div)
   return div
 }
 
