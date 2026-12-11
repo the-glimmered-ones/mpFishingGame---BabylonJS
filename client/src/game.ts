@@ -545,6 +545,7 @@ function createLoadingScreenHTML(): HTMLDivElement{
   div.style.fontFamily = "cursive"
   div.style.fontWeight = "bold"
   div.style.zIndex = "99"
+  div.style.display = "inherit"
   div.id = "loading"
   console.log(div)
   return div
@@ -556,9 +557,9 @@ function renderScene(){
   engine.loadingScreen = new LoadingScreen()
   engine.displayLoadingUI()
   
-  let createScene = createWaterScene;// || mod.default;
-  // if (!createScene && mod.Playground?.CreateScene) createScene = (e,c)=>mod.Playground.CreateScene(e,c);
-  if (!createScene) throw new Error('No createScene() export found.');
+  // let createScene = createWaterScene;// || mod.default;
+  // // if (!createScene && mod.Playground?.CreateScene) createScene = (e,c)=>mod.Playground.CreateScene(e,c);
+  // if (!createScene) throw new Error('No createScene() export found.');
 
   //console.log("made here")
   scene = createWaterScene(engine, canvas);
