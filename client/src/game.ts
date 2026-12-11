@@ -565,7 +565,7 @@ function renderScene(){
   scene.afterRender = () => {
     gameLoaded = true;
     addEventListener('resize', () => { if(engine) { engine.resize() } });
-    scene.debugLayer.show().then(() => createInspectorToggle(doc))
+    //scene.debugLayer.show().then(() => createInspectorToggle(doc))
     joinedWithName = false
     console.log("scene drawn")
     addKeyListeners()
