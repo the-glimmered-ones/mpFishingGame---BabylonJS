@@ -62,11 +62,12 @@
     font-size: x-large;
 }
 #minimapSectorButton{
-    width: 60%;
+    width: stretch;
     height: stretch;
-    border: outset 3px rosybrown;
-    background-color: sandybrown;
+    border: outset 3px burlywood;
+    background-color: navajowhite;
     border-left-width: thick;
+    border-right-width: thick;
 }
 #minimapStatusGrid{
     display: grid;
@@ -75,23 +76,24 @@
     justify-items: center;
     align-items: center;
     height: stretch;
+    width: stretch;
     justify-content: stretch;
     align-content: stretch;
 }
 #minimap{
     height: 15vw;
     width: 15vw;
+    min-width: stretch;
     background-color: saddlebrown;
     border: 5px inset sandybrown;
     visibility: visible;
 }
 .minimapStatusButton{
-    border: 2px outset rosybrown;
-    background-color: lightsalmon;
+    border: 2px outset burlywood;
+    background-color: navajowhite;
     width: stretch;
     height: stretch;
 }
 .minimapStatusButton:hover{
-    background-color: rosybrown;
-    border: inset rosybrown;
+    background-color: burlywood;
 }
