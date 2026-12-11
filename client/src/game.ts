@@ -158,20 +158,20 @@ function setupUI(){
   const body = doc.body
   body.style.flexDirection = "row"
   const ui_minimap = doc.createElement("button")
-  const minimap_img = doc.createElement("img")
-  minimap_img.src = "textures/ui/minimap.png"
-  ui_minimap.appendChild(minimap_img)
-  ui_minimap.style.height, minimap_img.style.height = "28vh"
-  ui_minimap.style.width, minimap_img.style.width = "auto"
+  //const minimap_img = doc.createElement("img")
+  //minimap_img.src = "textures/ui/minimap.png"
+  //ui_minimap.appendChild(minimap_img)
+  ui_minimap.style.height = "28vh"//, minimap_img.style.height
+  ui_minimap.style.width = "auto"//, minimap_img.style.width =
   ui_minimap.style.position = "absolute"
-  ui_minimap.style.left = "0px"
+  ui_minimap.style.left = "0"
+  ui_minimap.style.bottom = "0"
   ui_minimap.style.padding = "0"
-  ui_minimap.style.backgroundColor = "transparent"
-  ui_minimap.style.border = "none"
+  ui_minimap.style.backgroundColor = "saddlebrown"
+  ui_minimap.style.border = "5px inset sandybrown"
   body.appendChild(ui_minimap)
-  ui_minimap.style.bottom = "-4px"
-  minimap_img.toggleAttribute("inert")
-  minimap_img.tabIndex, ui_minimap.tabIndex = -1
+  //minimap_img.toggleAttribute("inert")
+  ui_minimap.tabIndex = -1//minimap_img.tabIndex, 
 
   const ui_map = doc.createElement("div")
   ui_map.style.position = "absolute"
@@ -910,16 +910,16 @@ function addKeyListeners(){
         pressedMoveKeys.push(key)
       }
       if (key == "p"){
-        if (compassManager.gizmos.rotationGizmo && compassManager.gizmos.positionGizmo){
-          if (compassManager.gizmos.positionGizmo.attachedMesh == null){
-            compassManager.gizmos.rotationGizmo.attachedMesh = testingMesh
-            compassManager.gizmos.positionGizmo.attachedMesh = testingMesh
-          }
-          else{
-            compassManager.gizmos.rotationGizmo.attachedMesh = null
-            compassManager.gizmos.positionGizmo.attachedMesh = null
-          }
-        }
+        // if (compassManager.gizmos.rotationGizmo && compassManager.gizmos.positionGizmo){
+        //   if (compassManager.gizmos.positionGizmo.attachedMesh == null){
+        //     compassManager.gizmos.rotationGizmo.attachedMesh = testingMesh
+        //     compassManager.gizmos.positionGizmo.attachedMesh = testingMesh
+        //   }
+        //   else{
+        //     compassManager.gizmos.rotationGizmo.attachedMesh = null
+        //     compassManager.gizmos.positionGizmo.attachedMesh = null
+        //   }
+        // }
       }
     }
   })
@@ -995,7 +995,7 @@ async function queueClientAction(){
     //doesnt even look like u move
     dial.addRotation(0,newRotation,0)
     let rot = Math.round(BABYLON.Clamp(boatObj.rotation.y * (180/Math.PI), -180, 180))
-    console.log(rot)
+    //console.log(rot)
     updateCompassDisplay(rot)
     tiller.rotationQuaternion = null
     tiller.rotation.y += newRotation
