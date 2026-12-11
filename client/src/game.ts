@@ -3,6 +3,7 @@ import { PlayerLocation, GlobalClientLocation, ChatMessage } from "@shared/Const
 import "babylonjs-gui";
 import "@babylonjs/materials/custom/customMaterial";
 import "@babylonjs/materials/custom/pbrCustomMaterial";
+import { inspect } from "bun";
 var ws: WebSocket;
 var iframe: HTMLIFrameElement;
 var doc: Document = window.document;
@@ -39,10 +40,11 @@ export function linkWsToGame(frame: HTMLIFrameElement, webSocket: WebSocket){
 
 let sceneExplorer: HTMLDivElement
 let inspector: HTMLDivElement
-export function createInspectorToggle(d: HTMLDocument) {
+function createInspectorToggle(d: HTMLDocument) {
   sceneExplorer = <HTMLDivElement>d.getElementById("scene-explorer-host")
   inspector = <HTMLDivElement>d.getElementById("inspector-host")
   console.log(d)
+  console.log(inspector)
   inspector.style.display = "none"
   sceneExplorer.style.display = "none"
 }
