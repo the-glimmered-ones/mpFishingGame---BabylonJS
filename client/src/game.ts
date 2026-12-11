@@ -551,6 +551,7 @@ function createLoadingScreenHTML(div: HTMLDivElement, text: string, color: strin
 function renderScene(){
   engine = new BABYLON.Engine(canvas, true); //,{ preserveDrawingBuffer: true, stencil: true });
   engine.loadingScreen = new LoadingScreen()
+  engine.displayLoadingUI()
   let createScene = createWaterScene;// || mod.default;
   // if (!createScene && mod.Playground?.CreateScene) createScene = (e,c)=>mod.Playground.CreateScene(e,c);
   if (!createScene) throw new Error('No createScene() export found.');
@@ -568,6 +569,7 @@ function renderScene(){
     setupUI()
     resizeChatDisplay()
     scene.afterRender = null
+    engine.hideLoadingUI()
   }
 
   scene.onNewMeshAddedObservable.add(() => {
