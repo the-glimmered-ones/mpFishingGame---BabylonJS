@@ -26,7 +26,7 @@ export function linkWsToGame(frame: HTMLIFrameElement, webSocket: WebSocket){
   ws = webSocket
   iframe = frame
   iframe.addEventListener("load", () => {
-    console.log("iframe loaded")
+    // console.log("iframe loaded")
     doc = (<Window>iframe.contentWindow).document
     const styles = doc.createElement("link")
     styles.rel = "stylesheet"
@@ -536,7 +536,7 @@ class LoadingScreen implements BABYLON.ILoadingScreen {
   div: HTMLDivElement = <HTMLDivElement>doc.getElementById("loading")
 
   displayLoadingUI() { this.div.textContent = this.loadingUIText; this.div.style.backgroundColor = this.loadingUIBackgroundColor; }
-  hideLoadingUI() { this.div.style.display = "none"; console.log("hidden") }
+  hideLoadingUI() { this.div.style.display = "none"; }
 }
 
 function createLoadingScreenHTML(): HTMLDivElement{
@@ -573,7 +573,6 @@ function renderScene(){
     addEventListener('resize', () => { if(engine) { engine.resize() } });
     scene.debugLayer.show().then(() => {
       createInspectorToggle()
-      console.log("now hide")
       engine.hideLoadingUI()
     })
     joinedWithName = false

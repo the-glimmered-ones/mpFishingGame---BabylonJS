@@ -62,14 +62,14 @@ const server = Bun.serve({
             //TODO: instead of the dupe stuff, show them an error if the ip is already found in another client
             if (ws.data){ //DISABLED DUPE REPLACEMENT FOR LOCAL TESTING
                  ws.data.client.ws = ws
-                if (!TESTING_LOCAL_MULTIPLAYER){
-                    var dupedClient: Client = new Client();
-                    if (clients.find((client) => { dupedClient = client; return ws.remoteAddress == client.ws.remoteAddress; })){
-                        clients[clients.indexOf(dupedClient)] =  ws.data.client
-                        nameList[clients.indexOf(dupedClient)] = ws.data.client.name
-                        console.log("user replaced")
-                    }
-                }
+                // if (!TESTING_LOCAL_MULTIPLAYER){
+                //     var dupedClient: Client = new Client();
+                //     if (clients.find((client) => { dupedClient = client; return ws.remoteAddress == client.ws.remoteAddress; })){
+                //         clients[clients.indexOf(dupedClient)] =  ws.data.client
+                //         nameList[clients.indexOf(dupedClient)] = ws.data.client.name
+                //         console.log("user replaced")
+                //     }
+                // }
                 clients.push(ws.data.client)
                 nameList.push(ws.data.client.name)
                 console.log("user connect")

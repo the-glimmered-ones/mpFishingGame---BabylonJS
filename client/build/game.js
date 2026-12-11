@@ -246952,9 +246952,9 @@ function linkWsToGame(frame, webSocket) {
 }
 var sceneExplorer;
 var inspector;
-function createInspectorToggle(d) {
-  sceneExplorer = d.getElementById("scene-explorer-host");
-  inspector = d.getElementById("inspector-host");
+function createInspectorToggle() {
+  sceneExplorer = doc.getElementById("scene-explorer-host");
+  inspector = doc.getElementById("inspector-host");
   inspector.style.display = "none";
   sceneExplorer.style.display = "none";
 }
@@ -247416,15 +247416,15 @@ function renderScene() {
         engine.resize();
       }
     });
-    scene.debugLayer.show().then(() => createInspectorToggle(doc)).then(() => {
-      joinedWithName = false;
-      console.log("scene drawn");
-      addKeyListeners();
-      setupUI();
-      resizeChatDisplay();
-      scene.afterRender = null;
+    scene.debugLayer.show().then(() => {
+      createInspectorToggle();
       engine.hideLoadingUI();
     });
+    joinedWithName = false;
+    addKeyListeners();
+    setupUI();
+    resizeChatDisplay();
+    scene.afterRender = null;
   };
   scene.onNewMeshAddedObservable.add(() => {
     let mesh = scene.meshes.find((mesh) => {
@@ -247744,8 +247744,9 @@ async function queueClientAction() {
       oceanCamera.target = scene.getNodeByName("camera-target").position;
     }
     dial.addRotation(0, newRotation, 0);
-    console.log(BABYLON.Clamp(boatObj.rotation.y * (180 / Math.PI), 0, 360));
-    updateCompassDisplay(BABYLON.Clamp(boatObj.rotation.y * (180 / Math.PI), 0, 360));
+    let rot = Math.round(BABYLON.Clamp(boatObj.rotation.y * (180 / Math.PI), -180, 180));
+    console.log(rot);
+    updateCompassDisplay(rot);
     tiller.rotationQuaternion = null;
     tiller.rotation.y += newRotation;
     if (tiller.rotation.y * (180 / Math.PI) % 360 == 0) {
