@@ -44,9 +44,9 @@ export function linkWsToGame(frame: HTMLIFrameElement, webSocket: WebSocket){
 
 let sceneExplorer: HTMLDivElement
 let inspector: HTMLDivElement
-function createInspectorToggle(d: HTMLDocument) {
-  sceneExplorer = <HTMLDivElement>d.getElementById("scene-explorer-host")
-  inspector = <HTMLDivElement>d.getElementById("inspector-host")
+function createInspectorToggle() {
+  sceneExplorer = <HTMLDivElement>doc.getElementById("scene-explorer-host")
+  inspector = <HTMLDivElement>doc.getElementById("inspector-host")
   inspector.style.display = "none"
   sceneExplorer.style.display = "none"
 }
@@ -536,7 +536,7 @@ class LoadingScreen implements BABYLON.ILoadingScreen {
   div: HTMLDivElement = <HTMLDivElement>doc.getElementById("loading")
 
   displayLoadingUI() { this.div.textContent = this.loadingUIText; this.div.style.backgroundColor = this.loadingUIBackgroundColor; }
-  hideLoadingUI() { this.div.style.display = "none" }
+  hideLoadingUI() { this.div.style.display = "none"; console.log("hidden") }
 }
 
 function createLoadingScreenHTML(): HTMLDivElement{
@@ -571,15 +571,16 @@ function renderScene(){
   scene.afterRender = () => {
     gameLoaded = true;
     addEventListener('resize', () => { if(engine) { engine.resize() } });
-    scene.debugLayer.show().then(() => createInspectorToggle(doc)).then(() => {
-      joinedWithName = false
-      console.log("scene drawn")
-      addKeyListeners()
-      setupUI()
-      resizeChatDisplay()
-      scene.afterRender = null
+    scene.debugLayer.show().then(() => {
+      createInspectorToggle()
+      console.log("now hide")
       engine.hideLoadingUI()
     })
+    joinedWithName = false
+    addKeyListeners()
+    setupUI()
+    resizeChatDisplay()
+    scene.afterRender = null
   }
 
   scene.onNewMeshAddedObservable.add(() => {
