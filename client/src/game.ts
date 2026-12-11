@@ -312,7 +312,7 @@ function updateChatDisplay(name: string, time: string[], message: string) {
 
   if (chatDisplay.style.visibility == "hidden"){
     newChatPopup.style.visibility = "visible"
-    window.clearTimeout()//TODO ???
+    //window.clearTimeout()//TODO ???
     setTimeout(() => {
       newChatPopup.innerHTML = ""
       newChatPopup.style.visibility = "hidden"
@@ -390,7 +390,7 @@ async function loadBoatMesh(scene: BABYLON.Scene, pos: BABYLON.Vector3){
     camera = oceanCamera
     shipCamera.fov = .33
     await loadCompassMesh(scene)
-    updateCompassDisplay()
+    setupCompassDisplay()
     setupGizmos();
 
     for (let mesh of scene.meshes){
@@ -742,32 +742,32 @@ function setupGizmos(){
   
 }
 
-function updateCompassDisplay(){
+
+var testingMesh: BABYLON.Mesh
+function setupCompassDisplay(){
+  const numberDisplay = <BABYLON.Mesh> scene.getNodeById("NumberDisplay"); numberDisplay.isVisible = false
   const northDisplay = <BABYLON.Mesh> scene.getNodeById("NorthDisplay")
   const eastDisplay = <BABYLON.Mesh> scene.getNodeById("EastDisplay")
   const southDisplay = <BABYLON.Mesh> scene.getNodeById("SouthDisplay")
   const westDisplay = <BABYLON.Mesh> scene.getNodeById("WestDisplay")
-  const numberDisplay = <BABYLON.Mesh> scene.getNodeById("NumberDisplay")
-  northDisplay.isVisible = false
-  eastDisplay.isVisible = false
-  southDisplay.isVisible = false
+  const dirDisplays = [northDisplay, eastDisplay, southDisplay, westDisplay]
+  dirDisplays.forEach((i) => i.isVisible = false)
   westDisplay.isVisible = true
-  numberDisplay.isVisible = false
-  northDisplay.rotationQuaternion = null
-  eastDisplay.rotationQuaternion = null
-  southDisplay.rotationQuaternion = null
-  westDisplay.rotationQuaternion = null
-  northDisplay.rotation = new BABYLON.Vector3(81.4 * (Math.PI/180), -83.7 * (Math.PI/180), -3.4 * (Math.PI/180))
-  eastDisplay.rotation = new BABYLON.Vector3(81.4 * (Math.PI/180), -83.7 * (Math.PI/180), -3.4 * (Math.PI/180))
-  southDisplay.rotation = new BABYLON.Vector3(81.4 * (Math.PI/180), -83.7 * (Math.PI/180), -3.4 * (Math.PI/180))
-  westDisplay.rotation = new BABYLON.Vector3(81.4 * (Math.PI/180), -83.7 * (Math.PI/180), -3.4 * (Math.PI/180))
-  northDisplay.position = new BABYLON.Vector3(.69, -.555, -.10)
-  eastDisplay.position = new BABYLON.Vector3(.69, -.56, -.12)
-  southDisplay.position = new BABYLON.Vector3(.7, -.54, -.10)
-  westDisplay.position = new BABYLON.Vector3(.69, -.56, -.15)
-  testingMesh = <BABYLON.Mesh>scene.getNodeById("WestDisplay")
+  dirDisplays.forEach((i) => i.rotationQuaternion = null)
+  dirDisplays.forEach((i) => i.rotation = new BABYLON.Vector3(81.4 * (Math.PI/180), -83.7 * (Math.PI/180), -3.4 * (Math.PI/180)))
+  dirDisplays[0].position = new BABYLON.Vector3(.69, -.555, -.10)
+  dirDisplays[1].position = new BABYLON.Vector3(.69, -.56, -.12)
+  dirDisplays[2].position = new BABYLON.Vector3(.7, -.54, -.10)
+  dirDisplays[3].position = new BABYLON.Vector3(.69, -.56, -.15)
+  testingMesh = dirDisplays[0]
 }
-var testingMesh: BABYLON.Mesh
+
+function updateCompassDisplay(rotation: number) {
+  console.log(rotation)
+  if (rotation){
+
+  }
+}
 
 
 const enum RotationType{
@@ -974,6 +974,7 @@ async function queueClientAction(){
     // waterMesh.position = new BABYLON.Vector3(boatObj.position.x, waterMesh.position.y, boatObj.position.z)
     //doesnt even look like u move
     dial.addRotation(0,newRotation,0)
+    updateCompassDisplay(boatObj.rotation.y)
     tiller.rotationQuaternion = null
     tiller.rotation.y += newRotation
     if ((tiller.rotation.y * (180/Math.PI)) % 360 == 0){
@@ -985,7 +986,7 @@ async function queueClientAction(){
     else if (tiller.rotation.y * (180/Math.PI) < TILLER_MAX_ROTATION * -1){
       tiller.rotation.y = TILLER_MAX_ROTATION * -1 * (Math.PI/180)
     }
-    //TODO: when tiller is rotated, keep using appling rotation
+    //TODO: when tiller is rotated and moving, keep applying rotation
     newRotation = 0
   }
 }
