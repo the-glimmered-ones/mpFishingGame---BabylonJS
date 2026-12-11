@@ -752,8 +752,8 @@ function setupGizmos(){
 }
 
 
-var testingMesh: BABYLON.Mesh
 const dirDisplays: Array<BABYLON.Mesh> = []
+let defaultCompassDisplayColor: BABYLON.Color3
 function setupCompassDisplay(){
   const numberDisplay = <BABYLON.Mesh> scene.getNodeById("NumberDisplay"); numberDisplay.isVisible = false
   const northDisplay = <BABYLON.Mesh> scene.getNodeById("NorthDisplay")
@@ -763,29 +763,40 @@ function setupCompassDisplay(){
   dirDisplays.splice(0)
   dirDisplays.push(northDisplay, eastDisplay, southDisplay, westDisplay)
   dirDisplays.forEach((i) => i.isVisible = false)
-  westDisplay.isVisible = true
   dirDisplays.forEach((i) => i.rotationQuaternion = null)
   dirDisplays.forEach((i) => i.rotation = new BABYLON.Vector3(81.4 * (Math.PI/180), -83.7 * (Math.PI/180), -3.4 * (Math.PI/180)))
   dirDisplays[0].position = new BABYLON.Vector3(.69, -.555, -.10)
   dirDisplays[1].position = new BABYLON.Vector3(.69, -.56, -.12)
   dirDisplays[2].position = new BABYLON.Vector3(.7, -.54, -.10)
   dirDisplays[3].position = new BABYLON.Vector3(.69, -.56, -.15)
-  testingMesh = dirDisplays[0]
+  defaultCompassDisplayColor = (<BABYLON.PBRMaterial>dirDisplays[0].material).albedoColor
 }
 
 function updateCompassDisplay(rotation: number) {
+  let i = -1;
   dirDisplays.forEach((i) => i.isVisible = false)
   if (rotation >= -135 && rotation < -45){
     dirDisplays[0].isVisible = true//north
+    i = 0
   }
   else if (rotation >= -45 && rotation < 45){
     dirDisplays[3].isVisible = true//west
+    i = 3
   }
   else if (rotation >= 45 && rotation < 135){
     dirDisplays[2].isVisible = true//south
+    i = 2
   }
   else{
     dirDisplays[1].isVisible = true//east
+    i = 1
+  }
+  
+  if (rotation % 90 == 0){
+    (<BABYLON.PBRMaterial>dirDisplays[i].material).albedoColor = BABYLON.Color3.Lerp(BABYLON.Color3.Red(), BABYLON.Color3.Black(), .6)
+  }
+  else{
+    (<BABYLON.PBRMaterial>dirDisplays[i].material).albedoColor = defaultCompassDisplayColor
   }
 }
 

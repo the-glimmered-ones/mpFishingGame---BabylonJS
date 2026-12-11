@@ -247022,20 +247022,16 @@ function setupUI() {
   const body = doc.body;
   body.style.flexDirection = "row";
   const ui_minimap = doc.createElement("button");
-  const minimap_img = doc.createElement("img");
-  minimap_img.src = "textures/ui/minimap.png";
-  ui_minimap.appendChild(minimap_img);
-  ui_minimap.style.height, minimap_img.style.height = "28vh";
-  ui_minimap.style.width, minimap_img.style.width = "auto";
+  ui_minimap.style.height = "15vw";
+  ui_minimap.style.width = "15vw";
   ui_minimap.style.position = "absolute";
-  ui_minimap.style.left = "0px";
+  ui_minimap.style.left = "0";
+  ui_minimap.style.bottom = "0";
   ui_minimap.style.padding = "0";
-  ui_minimap.style.backgroundColor = "transparent";
-  ui_minimap.style.border = "none";
+  ui_minimap.style.backgroundColor = "saddlebrown";
+  ui_minimap.style.border = "5px inset sandybrown";
   body.appendChild(ui_minimap);
-  ui_minimap.style.bottom = "-4px";
-  minimap_img.toggleAttribute("inert");
-  minimap_img.tabIndex, ui_minimap.tabIndex = -1;
+  ui_minimap.tabIndex = -1;
   const ui_map = doc.createElement("div");
   ui_map.style.position = "absolute";
   ui_map.style.left = "0px";
@@ -247461,7 +247457,6 @@ var tillerRotationGizmo;
 var mastRotationGizmo;
 var gaffMovementGizmo;
 var gaffRotationGizmo;
-var compassManager;
 var TILLER_MAX_ROTATION = 25;
 function setupGizmos() {
   var utilLayer = new BABYLON.UtilityLayerRenderer(scene);
@@ -247560,24 +247555,9 @@ function setupGizmos() {
         break;
     }
   });
-  compassManager = new BABYLON.GizmoManager(scene);
-  compassManager.positionGizmoEnabled = true;
-  compassManager.rotationGizmoEnabled = true;
-  compassManager.usePointerToAttachGizmos = false;
-  if (compassManager.gizmos.positionGizmo && compassManager.gizmos.rotationGizmo) {
-    compassManager.gizmos.positionGizmo.scaleRatio = 0.5;
-    compassManager.gizmos.positionGizmo.gizmoLayer = utilLayer;
-    compassManager.gizmos.positionGizmo.updateGizmoPositionToMatchAttachedMesh = true;
-    compassManager.gizmos.positionGizmo.updateGizmoRotationToMatchAttachedMesh = true;
-    compassManager.gizmos.positionGizmo.attachedMesh = testingMesh;
-    compassManager.gizmos.rotationGizmo.scaleRatio = 0.3;
-    compassManager.gizmos.rotationGizmo.gizmoLayer = utilLayer;
-    compassManager.gizmos.rotationGizmo.updateGizmoPositionToMatchAttachedMesh = true;
-    compassManager.gizmos.rotationGizmo.updateGizmoRotationToMatchAttachedMesh = true;
-    compassManager.gizmos.rotationGizmo.attachedMesh = testingMesh;
-  }
 }
-var testingMesh;
+var dirDisplays = [];
+var defaultCompassDisplayColor;
 function setupCompassDisplay() {
   const numberDisplay = scene.getNodeById("NumberDisplay");
   numberDisplay.isVisible = false;
@@ -247585,19 +247565,38 @@ function setupCompassDisplay() {
   const eastDisplay = scene.getNodeById("EastDisplay");
   const southDisplay = scene.getNodeById("SouthDisplay");
   const westDisplay = scene.getNodeById("WestDisplay");
-  const dirDisplays = [northDisplay, eastDisplay, southDisplay, westDisplay];
+  dirDisplays.splice(0);
+  dirDisplays.push(northDisplay, eastDisplay, southDisplay, westDisplay);
   dirDisplays.forEach((i) => i.isVisible = false);
-  westDisplay.isVisible = true;
   dirDisplays.forEach((i) => i.rotationQuaternion = null);
   dirDisplays.forEach((i) => i.rotation = new BABYLON.Vector3(81.4 * (Math.PI / 180), -83.7 * (Math.PI / 180), -3.4 * (Math.PI / 180)));
   dirDisplays[0].position = new BABYLON.Vector3(0.69, -0.555, -0.1);
   dirDisplays[1].position = new BABYLON.Vector3(0.69, -0.56, -0.12);
   dirDisplays[2].position = new BABYLON.Vector3(0.7, -0.54, -0.1);
   dirDisplays[3].position = new BABYLON.Vector3(0.69, -0.56, -0.15);
-  testingMesh = dirDisplays[0];
+  defaultCompassDisplayColor = dirDisplays[0].material.albedoColor;
 }
 function updateCompassDisplay(rotation) {
-  if (rotation) {}
+  let i = -1;
+  dirDisplays.forEach((i) => i.isVisible = false);
+  if (rotation >= -135 && rotation < -45) {
+    dirDisplays[0].isVisible = true;
+    i = 0;
+  } else if (rotation >= -45 && rotation < 45) {
+    dirDisplays[3].isVisible = true;
+    i = 3;
+  } else if (rotation >= 45 && rotation < 135) {
+    dirDisplays[2].isVisible = true;
+    i = 2;
+  } else {
+    dirDisplays[1].isVisible = true;
+    i = 1;
+  }
+  if (rotation % 90 == 0) {
+    dirDisplays[i].material.albedoColor = BABYLON.Color3.Lerp(BABYLON.Color3.Red(), BABYLON.Color3.Black(), 0.6);
+  } else {
+    dirDisplays[i].material.albedoColor = defaultCompassDisplayColor;
+  }
 }
 class RotationResult {
   type = 0 /* QUATERNION_ROT */;
@@ -247686,17 +247685,7 @@ function addKeyListeners() {
       if (!pressedMoveKeys.includes(key)) {
         pressedMoveKeys.push(key);
       }
-      if (key == "p") {
-        if (compassManager.gizmos.rotationGizmo && compassManager.gizmos.positionGizmo) {
-          if (compassManager.gizmos.positionGizmo.attachedMesh == null) {
-            compassManager.gizmos.rotationGizmo.attachedMesh = testingMesh;
-            compassManager.gizmos.positionGizmo.attachedMesh = testingMesh;
-          } else {
-            compassManager.gizmos.rotationGizmo.attachedMesh = null;
-            compassManager.gizmos.positionGizmo.attachedMesh = null;
-          }
-        }
-      }
+      if (key == "p") {}
     }
   });
   canvas.addEventListener("keyup", (event) => {
@@ -247744,7 +247733,6 @@ async function queueClientAction() {
     }
     dial.addRotation(0, newRotation, 0);
     let rot = Math.round(BABYLON.Clamp(boatObj.rotation.y * (180 / Math.PI), -180, 180));
-    console.log(rot);
     updateCompassDisplay(rot);
     tiller.rotationQuaternion = null;
     tiller.rotation.y += newRotation;
