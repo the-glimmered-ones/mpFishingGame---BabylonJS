@@ -28,6 +28,12 @@ export function linkWsToGame(frame: HTMLIFrameElement, webSocket: WebSocket){
   iframe.addEventListener("load", () => {
     console.log("iframe loaded")
     doc = (<Window>iframe.contentWindow).document
+    const styles = doc.createElement("link")
+    styles.rel = "stylesheet"
+    styles.type = "text/css"
+    styles.href = "./game.css"
+    styles.media = "all"
+    doc.head.append(styles)
     canvas = <HTMLCanvasElement>doc.body.children[0]
     BOAT_Y_POSITION = 5
     BOAT_SCALE = new BABYLON.Vector3(5,5,5)
@@ -534,7 +540,7 @@ class LoadingScreen implements BABYLON.ILoadingScreen {
 }
 
 function createLoadingScreenHTML(): HTMLDivElement{
-  const div = doc.createElement("div")
+  const div = document.createElement("div")
   div.style.width = "100%"
   div.style.height = "100%"
   div.style.position = "absolute"
@@ -546,7 +552,6 @@ function createLoadingScreenHTML(): HTMLDivElement{
   div.style.fontWeight = "bold"
   div.style.zIndex = "99"
   div.id = "loading"
-  console.log(div)
   return div
 }
 
@@ -566,14 +571,15 @@ function renderScene(){
   scene.afterRender = () => {
     gameLoaded = true;
     addEventListener('resize', () => { if(engine) { engine.resize() } });
-    //scene.debugLayer.show().then(() => createInspectorToggle(doc))
-    joinedWithName = false
-    console.log("scene drawn")
-    addKeyListeners()
-    setupUI()
-    resizeChatDisplay()
-    scene.afterRender = null
-    engine.hideLoadingUI()
+    scene.debugLayer.show().then(() => createInspectorToggle(doc)).then(() => {
+      joinedWithName = false
+      console.log("scene drawn")
+      addKeyListeners()
+      setupUI()
+      resizeChatDisplay()
+      scene.afterRender = null
+      engine.hideLoadingUI()
+    })
   }
 
   scene.onNewMeshAddedObservable.add(() => {

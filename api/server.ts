@@ -36,6 +36,7 @@ const server = Bun.serve({
     routes: {
         "/": page,
         "/textures/*": (req) => { let file = Bun.file("./shared" + new URL(req.url).pathname); return new Response(file)},
+        "/game.css": (req) => {let file = Bun.file("./client" + new URL(req.url).pathname); return new Response(file)},
         "/*": new Response("no route assigned")
     },
     fetch(req, server) {

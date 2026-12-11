@@ -217397,10 +217397,19 @@ class PlayerLocation {
     this.velocity = velocity;
   }
 }
+class Time {
+  hours = 0;
+  minutes = 0;
+  constructor(hours, minutes) {
+    this.hours = hours;
+    this.minutes = minutes;
+  }
+}
+
 class ChatMessage {
   name = "";
   msg = "";
-  time = [new Date().getHours(), new Date().getMinutes()];
+  time = new Time(new Date().getHours(), new Date().getMinutes());
   constructor(name, msg) {
     this.name = name;
     this.msg = msg;
@@ -246926,14 +246935,38 @@ function linkWsToGame(frame, webSocket) {
   ws = webSocket;
   iframe = frame;
   iframe.addEventListener("load", () => {
+    console.log("iframe loaded");
     doc = iframe.contentWindow.document;
+    const styles = doc.createElement("link");
+    styles.rel = "stylesheet";
+    styles.type = "text/css";
+    styles.href = "./game.css";
+    styles.media = "all";
+    doc.head.append(styles);
     canvas = doc.body.children[0];
-    console.log("hi", canvas);
     BOAT_Y_POSITION = 5;
     BOAT_SCALE = new BABYLON.Vector3(5, 5, 5);
     BOAT_STARTING_ROTATION = new BABYLON.Vector3(0, 4.712, 0);
     startGame();
   }, { once: true });
+}
+var sceneExplorer;
+var inspector;
+function createInspectorToggle(d) {
+  sceneExplorer = d.getElementById("scene-explorer-host");
+  inspector = d.getElementById("inspector-host");
+  inspector.style.display = "none";
+  sceneExplorer.style.display = "none";
+}
+function changeInspectorState(hidden) {
+  if (hidden) {
+    inspector.style.display = "inherit";
+    sceneExplorer.style.display = "inherit";
+  } else {
+    inspector.style.display = "none";
+    sceneExplorer.style.display = "none";
+  }
+  return !hidden;
 }
 var name225 = "";
 function setJoinedWithName(joinName) {
@@ -246986,8 +247019,6 @@ function createWaterScene(engine, canvas) {
 var chatBox;
 var chatDisplay;
 var newChatPopup;
-var chatDisplayBottom;
-var chatDisplayLeft;
 function setupUI() {
   const body = doc.body;
   body.style.flexDirection = "row";
@@ -247045,11 +247076,11 @@ function setupUI() {
   const ui_chat_table = doc.createElement("table");
   ui_chat_table.innerHTML = `
   <tr style="display: flex">
-  <td style="background-image:url('textures/ui/chatbox.png'); background-repeat: no-repeat; background-position: top right;background-size: 100% 100%;">
-      <input id="chat-box" type="text" placeholder="say somethings" style="margin:8px 15px;width: 30vw;height: 3vh">
+  <td>
+      <input id="chat-box" type="text" placeholder="say somethings">
     </td>
-  <td style="background-image:url('textures/ui/send-chat.png');background-repeat: no-repeat;background-position: top right;background-size: 100% 100%;">
-    <button id="send-chat" style="background-color: transparent; border: none; margin: 5px; width: 5vw; height: stretch;color: antiqueWhite;font-weight: bold;">
+  <td>
+    <button id="send-chat">
     Send</button>
   </td>
   </tr>`;
@@ -247067,12 +247098,7 @@ function setupUI() {
   chatDisplay.id = "chat-display";
   chatDisplay.style.backgroundColor = "antiqueWhite";
   chatDisplay.style.border = "1px solid black";
-  chatDisplay.style.width = chatBox.style.width;
   chatDisplay.style.position = "absolute";
-  chatDisplayBottom = Math.round(chatBox.getBoundingClientRect().height + Number(chatBox.style.marginTop.slice(0, 1))) * 100 / doc.documentElement.clientHeight + "vh";
-  chatDisplayLeft = Math.round(chatBox.getBoundingClientRect().x) * 100 / doc.documentElement.clientWidth + "vw";
-  chatDisplay.style.bottom = chatDisplayBottom;
-  chatDisplay.style.left = chatDisplayLeft;
   chatDisplay.style.display = "flex";
   chatDisplay.style.flexDirection = "column";
   chatDisplay.style.maxHeight = "30vh";
@@ -247080,25 +247106,18 @@ function setupUI() {
   chatDisplay.style.overflowWrap = "anywhere";
   chatDisplay.style.visibility = "hidden";
   body.appendChild(chatDisplay);
-  window.addEventListener("resize", () => {
-    chatDisplayBottom = Math.round(chatBox.getBoundingClientRect().height + Number(chatBox.style.marginTop.slice(0, 1))) * 100 / doc.documentElement.clientHeight + "vh";
-    chatDisplayLeft = Math.round(chatBox.getBoundingClientRect().x) * 100 / doc.documentElement.clientWidth + "vw";
-    chatDisplay.style.bottom = chatDisplayBottom;
-    chatDisplay.style.left = chatDisplayLeft;
-    newChatPopup.style.bottom = chatDisplayBottom;
-    newChatPopup.style.left = chatDisplayLeft;
-  });
   newChatPopup = document.createElement("div");
   newChatPopup.style.backgroundColor = "antiqueWhite";
   newChatPopup.style.border = "1px solid black";
   newChatPopup.style.overflowY = "auto";
   newChatPopup.style.maxHeight = "stretch";
   newChatPopup.id = "new-chat-popup";
-  newChatPopup.style.bottom = chatDisplayBottom;
-  newChatPopup.style.left = chatDisplayLeft;
   newChatPopup.style.position = "absolute";
   newChatPopup.style.visibility = "hidden";
-  newChatPopup.style.width = chatBox.style.width;
+  resizeChatDisplay();
+  window.addEventListener("resize", () => {
+    resizeChatDisplay();
+  });
   body.appendChild(newChatPopup);
   chatBox.addEventListener("mouseenter", () => {
     chatDisplay.scroll(0, chatDisplay.scrollHeight);
@@ -247133,16 +247152,29 @@ function setupUI() {
     }
   }, { capture: true });
 }
-function updateChatDisplay(name, sent, message) {
-  const newMsgHtml = `<p style="padding:3px; margin: 0; border: 1px solid lightGray; font-size: small">
-  <span id="name" style="font-weight: bold; text-decoration: underline;">${name}:</span><span style="font-style:italic; color: gray; position: absolute; right: 3px;">${sent[0]}:${sent[1]}</span>
+var chatDisplayBottom;
+var chatDisplayLeft;
+var chatDisplayWidth;
+function resizeChatDisplay() {
+  chatDisplayBottom = doc.documentElement.clientHeight - chatBox.getBoundingClientRect().top + "px";
+  chatDisplayLeft = chatBox.getBoundingClientRect().left + "px";
+  chatDisplayWidth = chatBox.getBoundingClientRect().width + "px";
+  chatDisplay.style.width = chatDisplayWidth;
+  chatDisplay.style.bottom = chatDisplayBottom;
+  chatDisplay.style.left = chatDisplayLeft;
+  newChatPopup.style.width = chatDisplayWidth;
+  newChatPopup.style.bottom = chatDisplayBottom;
+  newChatPopup.style.left = chatDisplayLeft;
+}
+function updateChatDisplay(name, time, message) {
+  const newMsgHtml = `<p class="chatMessage">
+  <span id="name" class="chatName">${name}:</span><span class="chatTime">${time[0]}:${time[1]}</span>
   <br>${message}
   </p>`;
   chatDisplay.innerHTML += newMsgHtml;
   newChatPopup.innerHTML = newMsgHtml;
   if (chatDisplay.style.visibility == "hidden") {
     newChatPopup.style.visibility = "visible";
-    window.clearTimeout();
     setTimeout(() => {
       newChatPopup.innerHTML = "";
       newChatPopup.style.visibility = "hidden";
@@ -247150,6 +247182,7 @@ function updateChatDisplay(name, sent, message) {
   }
 }
 function sendChat(msg) {
+  resizeChatDisplay();
   if (msg == "") {
     return;
   }
@@ -247164,7 +247197,7 @@ function sendChat(msg) {
 function displayInboundChat(message) {
   if (message.name != name225) {
     chatHistory.push(message);
-    updateChatDisplay(message.name, [message.time[0].toString(), message.time[1].toString()], message.msg);
+    updateChatDisplay(message.name, [message.time.hours.toString(), message.time.minutes.toString()], message.msg);
   }
 }
 function toggleMap(hideElem, showElem) {
@@ -247207,7 +247240,7 @@ async function loadBoatMesh(scene, pos) {
   camera = oceanCamera;
   shipCamera.fov = 0.33;
   await loadCompassMesh(scene);
-  updateCompassDisplay();
+  setupCompassDisplay();
   setupGizmos();
   for (let mesh of scene.meshes) {
     if (mesh.name == "gaff" || mesh.name == "boom") {
@@ -247327,18 +247360,50 @@ function removePlayerShipOnLeave(name) {
   }
 }
 var scene;
-async function startGame() {
+function startGame() {
   console.log("start game");
   let rendered = false;
   while (!rendered) {
     if (ws.readyState == ws.OPEN) {
       rendered = true;
       renderScene();
+      return;
     }
   }
 }
+
+class LoadingScreen {
+  loadingUIBackgroundColor = "#20648C";
+  loadingUIText = "Scene is loading...";
+  div = doc.getElementById("loading");
+  displayLoadingUI() {
+    this.div.textContent = this.loadingUIText;
+    this.div.style.backgroundColor = this.loadingUIBackgroundColor;
+  }
+  hideLoadingUI() {
+    this.div.style.display = "none";
+  }
+}
+function createLoadingScreenHTML() {
+  const div = document.createElement("div");
+  div.style.width = "100%";
+  div.style.height = "100%";
+  div.style.position = "absolute";
+  div.style.top = "0";
+  div.style.textAlign = "center";
+  div.style.color = "white";
+  div.style.fontSize = "60px";
+  div.style.fontFamily = "cursive";
+  div.style.fontWeight = "bold";
+  div.style.zIndex = "99";
+  div.id = "loading";
+  return div;
+}
 function renderScene() {
+  doc.body.append(createLoadingScreenHTML());
   engine = new BABYLON.Engine(canvas, true);
+  engine.loadingScreen = new LoadingScreen;
+  engine.displayLoadingUI();
   let createScene = createWaterScene;
   if (!createScene)
     throw new Error("No createScene() export found.");
@@ -247351,12 +247416,15 @@ function renderScene() {
         engine.resize();
       }
     });
-    scene.debugLayer.show();
-    joinedWithName = false;
-    console.log("scene drawn");
-    addKeyListeners();
-    setupUI();
-    scene.afterRender = null;
+    scene.debugLayer.show().then(() => createInspectorToggle(doc)).then(() => {
+      joinedWithName = false;
+      console.log("scene drawn");
+      addKeyListeners();
+      setupUI();
+      resizeChatDisplay();
+      scene.afterRender = null;
+      engine.hideLoadingUI();
+    });
   };
   scene.onNewMeshAddedObservable.add(() => {
     let mesh = scene.meshes.find((mesh) => {
@@ -247510,32 +247578,28 @@ function setupGizmos() {
     compassManager.gizmos.rotationGizmo.attachedMesh = testingMesh;
   }
 }
-function updateCompassDisplay() {
+var testingMesh;
+function setupCompassDisplay() {
+  const numberDisplay = scene.getNodeById("NumberDisplay");
+  numberDisplay.isVisible = false;
   const northDisplay = scene.getNodeById("NorthDisplay");
   const eastDisplay = scene.getNodeById("EastDisplay");
   const southDisplay = scene.getNodeById("SouthDisplay");
   const westDisplay = scene.getNodeById("WestDisplay");
-  const numberDisplay = scene.getNodeById("NumberDisplay");
-  northDisplay.isVisible = false;
-  eastDisplay.isVisible = false;
-  southDisplay.isVisible = false;
+  const dirDisplays = [northDisplay, eastDisplay, southDisplay, westDisplay];
+  dirDisplays.forEach((i) => i.isVisible = false);
   westDisplay.isVisible = true;
-  numberDisplay.isVisible = false;
-  northDisplay.rotationQuaternion = null;
-  eastDisplay.rotationQuaternion = null;
-  southDisplay.rotationQuaternion = null;
-  westDisplay.rotationQuaternion = null;
-  northDisplay.rotation = new BABYLON.Vector3(81.4 * (Math.PI / 180), -83.7 * (Math.PI / 180), -3.4 * (Math.PI / 180));
-  eastDisplay.rotation = new BABYLON.Vector3(81.4 * (Math.PI / 180), -83.7 * (Math.PI / 180), -3.4 * (Math.PI / 180));
-  southDisplay.rotation = new BABYLON.Vector3(81.4 * (Math.PI / 180), -83.7 * (Math.PI / 180), -3.4 * (Math.PI / 180));
-  westDisplay.rotation = new BABYLON.Vector3(81.4 * (Math.PI / 180), -83.7 * (Math.PI / 180), -3.4 * (Math.PI / 180));
-  northDisplay.position = new BABYLON.Vector3(0.69, -0.555, -0.1);
-  eastDisplay.position = new BABYLON.Vector3(0.69, -0.56, -0.12);
-  southDisplay.position = new BABYLON.Vector3(0.7, -0.54, -0.1);
-  westDisplay.position = new BABYLON.Vector3(0.69, -0.56, -0.15);
-  testingMesh = scene.getNodeById("WestDisplay");
+  dirDisplays.forEach((i) => i.rotationQuaternion = null);
+  dirDisplays.forEach((i) => i.rotation = new BABYLON.Vector3(81.4 * (Math.PI / 180), -83.7 * (Math.PI / 180), -3.4 * (Math.PI / 180)));
+  dirDisplays[0].position = new BABYLON.Vector3(0.69, -0.555, -0.1);
+  dirDisplays[1].position = new BABYLON.Vector3(0.69, -0.56, -0.12);
+  dirDisplays[2].position = new BABYLON.Vector3(0.7, -0.54, -0.1);
+  dirDisplays[3].position = new BABYLON.Vector3(0.69, -0.56, -0.15);
+  testingMesh = dirDisplays[0];
 }
-var testingMesh;
+function updateCompassDisplay(rotation) {
+  if (rotation) {}
+}
 class RotationResult {
   type = 0 /* QUATERNION_ROT */;
   boundsHit = false;
@@ -247680,6 +247744,8 @@ async function queueClientAction() {
       oceanCamera.target = scene.getNodeByName("camera-target").position;
     }
     dial.addRotation(0, newRotation, 0);
+    console.log(BABYLON.Clamp(boatObj.rotation.y * (180 / Math.PI), 0, 360));
+    updateCompassDisplay(BABYLON.Clamp(boatObj.rotation.y * (180 / Math.PI), 0, 360));
     tiller.rotationQuaternion = null;
     tiller.rotation.y += newRotation;
     if (tiller.rotation.y * (180 / Math.PI) % 360 == 0) {
@@ -247695,6 +247761,7 @@ async function queueClientAction() {
 }
 export {
   addOtherBoat,
+  changeInspectorState,
   displayInboundChat,
   gameLoaded,
   linkWsToGame,

@@ -1,0 +1,45 @@
+.chatMessage{
+    padding:5px;
+    margin: 0;
+    border: 1px solid lightGray;
+    font-size: small;
+    text-align: left;
+}
+.chatName{
+    font-weight: bold;
+    text-decoration: underline;
+    position: absolute;
+    left: 6px;
+}
+.chatTime{
+    font-style:italic;
+    color: gray;
+    position: absolute;
+    right: 5px;
+}
+#chat-box{
+    background-color: saddlebrown;
+    width: 30vw;
+    border: outset sandybrown 3px;
+    height: 3vh;
+    color: antiquewhite;
+    padding: 5px 10px;
+}
+#chat-box:focus-visible{
+    outline: 1px solid;
+}
+#chat-box::placeholder{
+    color: lightgray;
+}
+#send-chat{
+    background-color: saddlebrown;
+    border: outset sandybrown 3px;
+    width: 6vw; 
+    height: stretch;
+    color: antiqueWhite;
+    font-weight: bold;
+    padding: 5px 10px;
+}
+#send-chat:hover{
+    background-color: sandybrown;
+}
