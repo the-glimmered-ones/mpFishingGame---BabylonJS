@@ -537,6 +537,7 @@ function createLoadingScreenHTML(text: string, color: string): HTMLDivElement{
   const div = document.createElement("div")
   div.style.width = "100vw"
   div.style.height = "100vh"
+  div.style.position = "absolute"
   div.style.backgroundColor = color
   div.style.textAlign = "center"
   div.textContent = text
