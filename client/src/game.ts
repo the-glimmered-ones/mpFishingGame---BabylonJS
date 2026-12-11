@@ -32,18 +32,30 @@ export function linkWsToGame(frame: HTMLIFrameElement, webSocket: WebSocket){
     BOAT_Y_POSITION = 5
     BOAT_SCALE = new BABYLON.Vector3(5,5,5)
     BOAT_STARTING_ROTATION = new BABYLON.Vector3(0, 4.712, 0)
-    createInspectorToggle
     startGame()
+    createInspectorToggle(doc)
   }, {"once":true})
 }
 
-export function createInspectorToggle(d: HTMLDocument): Array<HTMLDivElement> {
-    const sceneExplorer = <HTMLDivElement>d.getElementById("scene-explorer-host")
-    const inspector = <HTMLDivElement>d.getElementById("inspector-host")
-    console.log(d)
+let sceneExplorer: HTMLDivElement
+let inspector: HTMLDivElement
+export function createInspectorToggle(d: HTMLDocument) {
+  sceneExplorer = <HTMLDivElement>d.getElementById("scene-explorer-host")
+  inspector = <HTMLDivElement>d.getElementById("inspector-host")
+  console.log(d)
+  inspector.style.display = "none"
+  sceneExplorer.style.display = "none"
+}
+
+export function changeInspectorState(hidden: boolean){
+  if (hidden){
+    inspector.style.display = "inherit"
+    sceneExplorer.style.display = "inherit";
+  }
+  else{
     inspector.style.display = "none"
-    sceneExplorer.style.display = "none"
-    return new Array(inspector, sceneExplorer)
+    sceneExplorer.style.display = "none";
+  }
 }
 
 var name: string = ""
