@@ -33,7 +33,7 @@ export function linkWsToGame(frame: HTMLIFrameElement, webSocket: WebSocket){
     BOAT_Y_POSITION = 5
     BOAT_SCALE = new BABYLON.Vector3(5,5,5)
     BOAT_STARTING_ROTATION = new BABYLON.Vector3(0, 4.712, 0)
-    startGame().then(() => createInspectorToggle(doc))
+    startGame()
   }, {"once":true})
 }
 
@@ -513,7 +513,7 @@ export function removePlayerShipOnLeave(name: string){
 //https://stackoverflow.com/questions/251420/invoking-javascript-code-in-an-iframe-from-the-parent-page
 //https://www.reddit.com/r/javascript/comments/657ma6/attempting_to_call_parent_function_from_iframe_is/
 var scene: BABYLON.Scene;
-async function startGame(){
+function startGame(){
   console.log("start game")
 
   let rendered = false
@@ -563,7 +563,7 @@ function renderScene(){
   scene.afterRender = () => {
     gameLoaded = true;
     addEventListener('resize', () => { if(engine) { engine.resize() } });
-    scene.debugLayer.show()
+    scene.debugLayer.show().then(() => createInspectorToggle(doc))
     joinedWithName = false
     console.log("scene drawn")
     addKeyListeners()
