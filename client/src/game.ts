@@ -982,8 +982,9 @@ async function queueClientAction(){
     // waterMesh.position = new BABYLON.Vector3(boatObj.position.x, waterMesh.position.y, boatObj.position.z)
     //doesnt even look like u move
     dial.addRotation(0,newRotation,0)
-    console.log(BABYLON.Clamp(boatObj.rotation.y * (180/Math.PI), 0, 360))
-    updateCompassDisplay(BABYLON.Clamp(boatObj.rotation.y * (180/Math.PI), 0, 360))
+    let rot = Math.round(BABYLON.Clamp(boatObj.rotation.y * (180/Math.PI), -180, 180))
+    console.log(rot)
+    updateCompassDisplay(rot)
     tiller.rotationQuaternion = null
     tiller.rotation.y += newRotation
     if ((tiller.rotation.y * (180/Math.PI)) % 360 == 0){
