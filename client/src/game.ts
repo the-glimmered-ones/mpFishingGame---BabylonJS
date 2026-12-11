@@ -161,8 +161,8 @@ function setupUI(){
   //const minimap_img = doc.createElement("img")
   //minimap_img.src = "textures/ui/minimap.png"
   //ui_minimap.appendChild(minimap_img)
-  ui_minimap.style.height = "28vh"//, minimap_img.style.height
-  ui_minimap.style.width = "auto"//, minimap_img.style.width =
+  ui_minimap.style.height = "15vw"//, minimap_img.style.height
+  ui_minimap.style.width = "15vw"//, minimap_img.style.width =
   ui_minimap.style.position = "absolute"
   ui_minimap.style.left = "0"
   ui_minimap.style.bottom = "0"
