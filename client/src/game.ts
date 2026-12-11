@@ -527,20 +527,18 @@ function startGame(){
 class LoadingScreen implements BABYLON.ILoadingScreen {
   loadingUIBackgroundColor: string = "#20648C"
   loadingUIText: string = "Scene is loading..."
-  div: HTMLDivElement = createLoadingScreenHTML(this.loadingUIText, this.loadingUIBackgroundColor)
+  div: HTMLDivElement = <HTMLDivElement>doc.getElementById("loading")
 
-  displayLoadingUI() { doc.body.append(this.div) }
-  hideLoadingUI() { this.div.remove() }
+  displayLoadingUI() { this.div.textContent = this.loadingUIText; this.div.style.backgroundColor = this.loadingUIBackgroundColor; }
+  hideLoadingUI() { this.div.style.display = "none" }
 }
 
-function createLoadingScreenHTML(text: string, color: string): HTMLDivElement{
+function createLoadingScreenHTML(): HTMLDivElement{
   const div = document.createElement("div")
   div.style.width = "100vw"
   div.style.height = "100vh"
   div.style.position = "absolute"
-  div.style.backgroundColor = color
   div.style.textAlign = "center"
-  div.textContent = text
   div.style.color = "white"
   div.style.fontSize = "60px"
   div.style.fontFamily = "cursive"
@@ -552,9 +550,11 @@ function createLoadingScreenHTML(text: string, color: string): HTMLDivElement{
 }
 
 function renderScene(){
+  doc.body.append(createLoadingScreenHTML())
   engine = new BABYLON.Engine(canvas, true); //,{ preserveDrawingBuffer: true, stencil: true });
   engine.loadingScreen = new LoadingScreen()
   engine.displayLoadingUI()
+  
   let createScene = createWaterScene;// || mod.default;
   // if (!createScene && mod.Playground?.CreateScene) createScene = (e,c)=>mod.Playground.CreateScene(e,c);
   if (!createScene) throw new Error('No createScene() export found.');
