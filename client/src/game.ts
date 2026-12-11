@@ -753,13 +753,15 @@ function setupGizmos(){
 
 
 var testingMesh: BABYLON.Mesh
+const dirDisplays: Array<BABYLON.Mesh> = []
 function setupCompassDisplay(){
   const numberDisplay = <BABYLON.Mesh> scene.getNodeById("NumberDisplay"); numberDisplay.isVisible = false
   const northDisplay = <BABYLON.Mesh> scene.getNodeById("NorthDisplay")
   const eastDisplay = <BABYLON.Mesh> scene.getNodeById("EastDisplay")
   const southDisplay = <BABYLON.Mesh> scene.getNodeById("SouthDisplay")
   const westDisplay = <BABYLON.Mesh> scene.getNodeById("WestDisplay")
-  const dirDisplays = [northDisplay, eastDisplay, southDisplay, westDisplay]
+  dirDisplays.splice(0)
+  dirDisplays.push(northDisplay, eastDisplay, southDisplay, westDisplay)
   dirDisplays.forEach((i) => i.isVisible = false)
   westDisplay.isVisible = true
   dirDisplays.forEach((i) => i.rotationQuaternion = null)
@@ -772,9 +774,18 @@ function setupCompassDisplay(){
 }
 
 function updateCompassDisplay(rotation: number) {
-  //if (rotation == 180) { rotation = -90; }
-  if (rotation){
-
+  dirDisplays.forEach((i) => i.isVisible = false)
+  if (rotation >= -135 && rotation < -45){
+    dirDisplays[0].isVisible = true//north
+  }
+  else if (rotation >= -45 && rotation < 45){
+    dirDisplays[3].isVisible = true//west
+  }
+  else if (rotation >= 45 && rotation < 135){
+    dirDisplays[2].isVisible = true//south
+  }
+  else{
+    dirDisplays[1].isVisible = true//east
   }
 }
 
