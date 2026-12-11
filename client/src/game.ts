@@ -763,7 +763,6 @@ function setupCompassDisplay(){
 }
 
 function updateCompassDisplay(rotation: number) {
-  console.log(rotation)
   if (rotation){
 
   }
@@ -974,7 +973,8 @@ async function queueClientAction(){
     // waterMesh.position = new BABYLON.Vector3(boatObj.position.x, waterMesh.position.y, boatObj.position.z)
     //doesnt even look like u move
     dial.addRotation(0,newRotation,0)
-    updateCompassDisplay(boatObj.rotation.y)
+    console.log(boatObj.rotation.normalize())
+    updateCompassDisplay(boatObj.rotation.normalize().y)
     tiller.rotationQuaternion = null
     tiller.rotation.y += newRotation
     if ((tiller.rotation.y * (180/Math.PI)) % 360 == 0){
