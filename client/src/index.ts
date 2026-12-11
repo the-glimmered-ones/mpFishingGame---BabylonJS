@@ -190,7 +190,7 @@ const toggleInspector = <HTMLButtonElement>document.getElementById("toggleInspec
 
 function addInspectorToggleListeners(){
     toggleInspector.addEventListener("click", () => {
-        gameModule.changeInspectorState(inspectorHidden)
-        inspectorHidden != inspectorHidden
+        inspectorHidden = gameModule.changeInspectorState(inspectorHidden)
+        console.log("hidden: ",inspectorHidden)
     })
 }

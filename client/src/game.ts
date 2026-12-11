@@ -48,7 +48,7 @@ function createInspectorToggle(d: HTMLDocument) {
   sceneExplorer.style.display = "none"
 }
 
-export function changeInspectorState(hidden: boolean){
+export function changeInspectorState(hidden: boolean): boolean{
   if (hidden){
     inspector.style.display = "inherit"
     sceneExplorer.style.display = "inherit";
@@ -57,6 +57,7 @@ export function changeInspectorState(hidden: boolean){
     inspector.style.display = "none"
     sceneExplorer.style.display = "none";
   }
+  return !hidden
 }
 
 var name: string = ""
