@@ -33,8 +33,7 @@ export function linkWsToGame(frame: HTMLIFrameElement, webSocket: WebSocket){
     BOAT_Y_POSITION = 5
     BOAT_SCALE = new BABYLON.Vector3(5,5,5)
     BOAT_STARTING_ROTATION = new BABYLON.Vector3(0, 4.712, 0)
-    startGame()
-    createInspectorToggle(doc)
+    startGame().then(() => createInspectorToggle(doc))
   }, {"once":true})
 }
 
@@ -522,6 +521,7 @@ async function startGame(){
     if (ws.readyState == ws.OPEN){
       rendered = true
       renderScene()
+      return
     }
   }
 }
