@@ -37,7 +37,7 @@ export function linkWsToGame(frame: HTMLIFrameElement, webSocket: WebSocket){
     canvas = <HTMLCanvasElement>doc.body.children[0]
     BOAT_Y_POSITION = 5
     BOAT_SCALE = new BABYLON.Vector3(5,5,5)
-    BOAT_STARTING_ROTATION = new BABYLON.Vector3(0, 4.712, 0)
+    BOAT_STARTING_ROTATION = new BABYLON.Vector3(0, -1.571, 0)
     startGame()
   }, {"once":true})
 }
@@ -772,6 +772,7 @@ function setupCompassDisplay(){
 }
 
 function updateCompassDisplay(rotation: number) {
+  //if (rotation == 180) { rotation = -90; }
   if (rotation){
 
   }
