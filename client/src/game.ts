@@ -157,21 +157,24 @@ var newChatPopup: HTMLDivElement
 function setupUI(){
   const body = doc.body
   body.style.flexDirection = "row"
-  const ui_minimap = doc.createElement("button")
-  //const minimap_img = doc.createElement("img")
-  //minimap_img.src = "textures/ui/minimap.png"
-  //ui_minimap.appendChild(minimap_img)
-  ui_minimap.style.height = "15vw"//, minimap_img.style.height
-  ui_minimap.style.width = "15vw"//, minimap_img.style.width =
-  ui_minimap.style.position = "absolute"
-  ui_minimap.style.left = "0"
-  ui_minimap.style.bottom = "0"
-  ui_minimap.style.padding = "0"
-  ui_minimap.style.backgroundColor = "saddlebrown"
-  ui_minimap.style.border = "5px inset sandybrown"
-  body.appendChild(ui_minimap)
-  //minimap_img.toggleAttribute("inert")
-  ui_minimap.tabIndex = -1//minimap_img.tabIndex, 
+  const ui_minimapContainer = doc.createElement("table")
+  ui_minimapContainer.id = "minimapContainer"
+  ui_minimapContainer.innerHTML = `
+  <tr id="minimapTop">
+  <td style="display: flex; justify-content: flex-start; align-items: center;">
+  <button id="minimapSectorButton"><span id="minimapSectorLabel">A4</span></button>
+  <div id="minimapStatusGrid">
+    <button class="minimapStatusButton">1</button>
+    <button class="minimapStatusButton" style="grid-column-end: 3;">2</button>
+    <button class="minimapStatusButton">3</button>
+    <button class="minimapStatusButton">4</button>
+  </div></td></tr>
+  <tr><td style="display: flex;">
+      <button id="minimap" tabindex="-1"></button>
+  </td></tr>
+  `
+  body.appendChild(ui_minimapContainer)
+  const ui_minimap = <HTMLButtonElement>doc.getElementById("minimap")
 
   const ui_map = doc.createElement("div")
   ui_map.style.position = "absolute"
@@ -209,7 +212,7 @@ function setupUI(){
 
   const ui_chat_table = doc.createElement("table")
   ui_chat_table.innerHTML = `
-  <tr style="display: flex">
+  <tr style="display: flex; align-items: stretch;">
   <td>
       <input id="chat-box" type="text" placeholder="say somethings">
     </td>

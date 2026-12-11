@@ -21,7 +21,7 @@
     background-color: saddlebrown;
     width: 30vw;
     border: outset sandybrown 3px;
-    height: 3vh;
+    height: stretch;
     color: antiquewhite;
     padding: 5px 10px;
 }
@@ -34,7 +34,6 @@
 #send-chat{
     background-color: saddlebrown;
     border: outset sandybrown 3px;
-    width: 6vw; 
     height: stretch;
     color: antiqueWhite;
     font-weight: bold;
@@ -42,4 +41,50 @@
 }
 #send-chat:hover{
     background-color: sandybrown;
+}
+#minimapContainer{
+    position: absolute;
+    left: -.1vw;
+    bottom: -.5vh;
+    padding: 0px;
+    border: none;
+    margin: 0;
+    border-spacing: 0;
+}
+#minimapTop{
+    position: relative;
+    bottom: -.5vh;
+}
+#minimapSectorLabel{
+    font-weight: bold;
+    font-family: serif;
+    font-size: x-large;
+}
+#minimapSectorButton{
+    width: 60%;
+    height: stretch;
+    border: outset 3px rosybrown;
+    background-color: sandybrown;
+    border-left-width: thick;
+}
+#minimapStatusGrid{
+    display: grid;
+    margin: 0;
+    grid-auto-flow: row;
+    justify-items: center;
+    align-items: center;
+    height: stretch;
+    justify-content: stretch;
+    align-content: stretch;
+}
+#minimap{
+    height: 15vw;
+    width: 15vw;
+    background-color: saddlebrown;
+    border: 5px inset sandybrown;
+    visibility: visible;
+}
+.minimapStatusButton{
+    border: 2px solid rosybrown;
+    background-color: brown;
 }
