@@ -1,9 +1,8 @@
 import { ClientPacket, ClientPacketTypes } from "@shared/PacketTypes";
-import { PlayerLocation, GlobalClientLocation, ChatMessage } from "@shared/Consts"; 
+import { PlayerLocation, GlobalClientLocation, ChatMessage, clamp } from "@shared/Consts"; 
 import "babylonjs-gui";
 import "@babylonjs/materials/custom/customMaterial";
 import "@babylonjs/materials/custom/pbrCustomMaterial";
-import { inspect } from "bun";
 var ws: WebSocket;
 var iframe: HTMLIFrameElement;
 var doc: Document = window.document;
@@ -42,8 +41,6 @@ let inspector: HTMLDivElement
 function createInspectorToggle(d: HTMLDocument) {
   sceneExplorer = <HTMLDivElement>d.getElementById("scene-explorer-host")
   inspector = <HTMLDivElement>d.getElementById("inspector-host")
-  console.log(d)
-  console.log(inspector)
   inspector.style.display = "none"
   sceneExplorer.style.display = "none"
 }
@@ -973,8 +970,8 @@ async function queueClientAction(){
     // waterMesh.position = new BABYLON.Vector3(boatObj.position.x, waterMesh.position.y, boatObj.position.z)
     //doesnt even look like u move
     dial.addRotation(0,newRotation,0)
-    console.log(boatObj.rotation.clone().normalize())
-    updateCompassDisplay(boatObj.rotation.clone().normalize().y)
+    console.log(BABYLON.Clamp(boatObj.rotation.y * (180/Math.PI), 0, 360))
+    updateCompassDisplay(BABYLON.Clamp(boatObj.rotation.y * (180/Math.PI), 0, 360))
     tiller.rotationQuaternion = null
     tiller.rotation.y += newRotation
     if ((tiller.rotation.y * (180/Math.PI)) % 360 == 0){
