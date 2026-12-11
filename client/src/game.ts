@@ -623,7 +623,7 @@ var tillerRotationGizmo: BABYLON.PlaneRotationGizmo;
 var mastRotationGizmo: BABYLON.PlaneRotationGizmo;
 var gaffMovementGizmo: BABYLON.AxisDragGizmo;
 var gaffRotationGizmo: BABYLON.PlaneRotationGizmo;
-var compassManager: BABYLON.GizmoManager;
+//var compassManager: BABYLON.GizmoManager;
 const TILLER_MAX_ROTATION = 25
 function setupGizmos(){
   var utilLayer = new BABYLON.UtilityLayerRenderer(scene);
@@ -731,23 +731,23 @@ function setupGizmos(){
     }
     //console.log(z)
   });
-  compassManager = new BABYLON.GizmoManager(scene)
-  compassManager.positionGizmoEnabled = true
-  compassManager.rotationGizmoEnabled = true
-  compassManager.usePointerToAttachGizmos = false
-  if (compassManager.gizmos.positionGizmo && compassManager.gizmos.rotationGizmo){
-    compassManager.gizmos.positionGizmo.scaleRatio = .5
-    compassManager.gizmos.positionGizmo.gizmoLayer = utilLayer
-    compassManager.gizmos.positionGizmo.updateGizmoPositionToMatchAttachedMesh = true
-    compassManager.gizmos.positionGizmo.updateGizmoRotationToMatchAttachedMesh = true
-    compassManager.gizmos.positionGizmo.attachedMesh = testingMesh
+  // compassManager = new BABYLON.GizmoManager(scene)
+  // compassManager.positionGizmoEnabled = true
+  // compassManager.rotationGizmoEnabled = true
+  // compassManager.usePointerToAttachGizmos = false
+  // if (compassManager.gizmos.positionGizmo && compassManager.gizmos.rotationGizmo){
+  //   compassManager.gizmos.positionGizmo.scaleRatio = .5
+  //   compassManager.gizmos.positionGizmo.gizmoLayer = utilLayer
+  //   compassManager.gizmos.positionGizmo.updateGizmoPositionToMatchAttachedMesh = true
+  //   compassManager.gizmos.positionGizmo.updateGizmoRotationToMatchAttachedMesh = true
+  //   compassManager.gizmos.positionGizmo.attachedMesh = testingMesh
 
-    compassManager.gizmos.rotationGizmo.scaleRatio = .3
-    compassManager.gizmos.rotationGizmo.gizmoLayer = utilLayer
-    compassManager.gizmos.rotationGizmo.updateGizmoPositionToMatchAttachedMesh = true
-    compassManager.gizmos.rotationGizmo.updateGizmoRotationToMatchAttachedMesh = true
-    compassManager.gizmos.rotationGizmo.attachedMesh = testingMesh
-  }
+  //   compassManager.gizmos.rotationGizmo.scaleRatio = .3
+  //   compassManager.gizmos.rotationGizmo.gizmoLayer = utilLayer
+  //   compassManager.gizmos.rotationGizmo.updateGizmoPositionToMatchAttachedMesh = true
+  //   compassManager.gizmos.rotationGizmo.updateGizmoRotationToMatchAttachedMesh = true
+  //   compassManager.gizmos.rotationGizmo.attachedMesh = testingMesh
+  // }
   
 }
 
