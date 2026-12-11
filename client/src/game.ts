@@ -535,9 +535,10 @@ class LoadingScreen implements BABYLON.ILoadingScreen {
 
 function createLoadingScreenHTML(): HTMLDivElement{
   const div = document.createElement("div")
-  div.style.width = "100vw"
-  div.style.height = "100vh"
+  div.style.width = "100%"
+  div.style.height = "100%"
   div.style.position = "absolute"
+  div.style.top = "0"
   div.style.textAlign = "center"
   div.style.color = "white"
   div.style.fontSize = "60px"
